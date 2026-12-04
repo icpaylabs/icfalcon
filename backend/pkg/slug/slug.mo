@@ -20,7 +20,7 @@ module {
         if (c == ' ') { "-" } else { Char.toText(c) };
       },
     );
-    Text.join(withDashes.vals(), "");
+    Text.join(withDashes.values(), "");
   };
 
   public func isSlug(value : Text) : Bool {

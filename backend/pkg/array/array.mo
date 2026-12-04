@@ -14,7 +14,7 @@ module {
   };
   public func unique<T>(items : [T], eq : (T, T) -> Bool) : [T] {
     var out : [T] = [];
-    for (item in items.vals()) {
+    for (item in items.values()) {
       switch (Array.find<T>(out, func(x : T) : Bool { eq(x, item) })) {
         case (null) { out := Array.concat<T>(out, [item]) };
         case (?_) {};

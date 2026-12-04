@@ -9,7 +9,7 @@ import Types "./types";
  * {{Name}}Canister — Micro-canister partitioned via Falcon Universe mesh.
  * Provides independent cycles, decoupled upgrades, and idempotent event processing.
  */
-persistent actor {{Name}}Canister {
+actor {{Name}}Canister {
   let selfPrincipal = Principal.fromActor({{Name}}Canister);
 
   // Falcon Universe Node: Pub/Sub event mesh with 1,000-event deduplication window

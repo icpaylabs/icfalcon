@@ -7,7 +7,7 @@ import Text "mo:core/Text";
 import Icrc1 "mo:pkg/icrc1/icrc1";
 import SubaccountPkg "mo:pkg/subaccount/subaccount";
 
-persistent actor class MockLedger() {
+actor class MockLedger() {
   var balances = Map.empty<Text, Nat>();
   var nextBlock : Nat = 1;
   var failNext = false;
@@ -23,11 +23,11 @@ persistent actor class MockLedger() {
       case (null) SubaccountPkg.default;
       case (?value) value;
     };
-    Principal.toText(account.owner) # ":" # SubaccountPkg.toHex(sub);
+    account.owner.toText() # ":" # SubaccountPkg.toHex(sub);
   };
 
   public func setBalance(account : Icrc1.Account, amount : Nat) : async () {
-    Map.add(balances, Text.compare, accountKey(account), amount);
+    balances.add(Text.compare, accountKey(account), amount);
   };
 
   public func setFailNext(value : Bool) : async () {
@@ -41,7 +41,7 @@ persistent actor class MockLedger() {
   };
 
   public func icrc1_balance_of(account : Icrc1.Account) : async Nat {
-    switch (Map.get(balances, Text.compare, accountKey(account))) {
+    switch (balances.get(Text.compare, accountKey(account))) {
       case (?amount) amount;
       case (null) 0;
     };
@@ -61,7 +61,7 @@ persistent actor class MockLedger() {
       subaccount = args.from_subaccount;
     };
     let fromKey = accountKey(fromAccount);
-    let fromBal = switch (Map.get(balances, Text.compare, fromKey)) {
+    let fromBal = switch (balances.get(Text.compare, fromKey)) {
       case (?value) value;
       case (null) 0;
     };
@@ -72,14 +72,14 @@ persistent actor class MockLedger() {
 
     let debitTotal = args.amount + transferFee;
     let newFromBal = Nat.sub(fromBal, debitTotal);
-    Map.add(balances, Text.compare, fromKey, newFromBal);
+    balances.add(Text.compare, fromKey, newFromBal);
 
     let toKey = accountKey(args.to);
-    let toBal = switch (Map.get(balances, Text.compare, toKey)) {
+    let toBal = switch (balances.get(Text.compare, toKey)) {
       case (?value) value;
       case (null) 0;
     };
-    Map.add(balances, Text.compare, toKey, toBal + args.amount);
+    balances.add(Text.compare, toKey, toBal + args.amount);
 
     let block = nextBlock;
     nextBlock += 1;

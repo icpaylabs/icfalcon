@@ -16,7 +16,7 @@ module {
     if (embeds.size() > 0) {
       body #= ",\"embeds\":[";
       var first = true;
-      for (e in embeds.vals()) {
+      for (e in embeds.values()) {
         if (not first) { body #= "," };
         first := false;
         body #= "{\"title\":\"" # e.title # "\",\"description\":\"" # e.description # "\",\"color\":" # e.color # "}";

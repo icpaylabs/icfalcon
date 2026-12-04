@@ -8,7 +8,7 @@ import UniverseTest "pkg/Universe.test";
 import OrmTest "pkg/Orm.test";
 import WalletTest "services/WalletService.test";
 
-persistent actor TestRunner {
+actor TestRunner {
   public func runAll() : async () {
     func runSync(name : Text, run : () -> ?Text) : () {
       switch (run()) {

@@ -79,9 +79,14 @@ UserTable.update("u-123", func(u : User) : User {
   { u with role = "admin" }
 });
 
-// Delete & Batch Delete
+// Delete, Batch Delete & Bulk Operations
 UserTable.delete("u-123");
 UserTable.deleteMany(["u-1", "u-2"]); // Result<Nat, Text>
+UserTable.updateMany(func(u) { u.role == "guest" }, func(u) { { u with role = "member" } });
+UserTable.deleteWhere(func(u) { u.role == "banned" });
+UserTable.findManyByIds(["u-1", "u-2"]);
+UserTable.countWhere(func(u) { u.role == "admin" });
+UserTable.clear();
 ```
 
 ---
@@ -107,19 +112,20 @@ ORM.deleteCascade<User, Order>(UserTable, "u-123", OrderTable, "userId", func(o)
 
 ---
 
-## 4. Query Builder (Filter, Sort, Skip/Take, Paginate)
+## 4. Query Builder (Indexed Lookup, Filter, O(N log N) Sort, Aggregations, Paginate)
 
 ```motoko
-let admins = UserTable.builder()
-  .where(func(u : User) : Bool { u.role == "admin" })
-  .orderBy(func(a : User, b : User) : Bool { a.createdAt > b.createdAt }) // Newest first
-  .skip(10)
-  .take(5)
-  .toArray();
+// O(log N) Indexed Query + O(N log N) Comparator Sort + Paginate
+let page = OrderTable.queryByIndex("userId", "u-123")
+  .where(func(o : Order) : Bool { o.amount >= 50 })
+  .orderByCmp(func(a : Order, b : Order) : Order.Order { Nat.compare(b.amount, a.amount) })
+  .paginate(0, 20); // { items = [Order]; total = 42; offset = 0; limit = 20; hasMore = true }
 
-let page = UserTable.builder()
-  .where(func(u : User) : Bool { u.role == "admin" })
-  .paginate(0, 20); // { items = [User]; total = 42; offset = 0; limit = 20; hasMore = true }
+// Aggregations & Grouping
+let totalSpent = OrderTable.queryByIndex("userId", "u-123").sum(func(o) { o.amount });
+let largest = OrderTable.builder().maxBy(func(a, b) { Nat.compare(a.amount, b.amount) });
+let byStatus = OrderTable.builder().groupBy(func(o) { o.status });
+let uniqueUsers = OrderTable.builder().distinctBy(func(o) { o.userId }).pluck(func(o) { o.userId });
 ```
 
 ---

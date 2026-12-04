@@ -2,6 +2,24 @@
 
 All notable changes to IcFalcon are documented here.
 
+## [0.3.5] - 2026-12-04
+
+### Added
+- **Motoko 2.2.7 & `mo:core@2.7.1` Upgrade**: Upgraded Motoko compiler from `1.6.0` to `2.2.7` and `mo:core` from `2.6.1` to `2.7.1` (including `Records`, `Variants`, and `Unit` modules).
+- **Modernized Motoko 2.x Codebase**: Migrated all 137 `.mo` files to native `actor` syntax (removing redundant `persistent` keyword), UFCS dot notation (`id.toText()`, `store.remove()`), and `.values()` iteration.
+- **Next.js 16.5.0 & TypeScript 7.0.2 Frontend Stack**: Upgraded `next` (`16.5.0` Turbopack), `typescript` (`7.0.2`), `@icp-sdk/auth` (`11.3.0`), `@icp-sdk/core` (`6.1.4`), `lucide-react`, `shadcn`, `recharts`, and `react-resizable-panels` with 0 vulnerabilities.
+- **FalconORM Power Upgrade (`backend/pkg/orm/`)**:
+  - Replaced $O(N^2)$ insertion sort with $O(N \log N)$ `Array.sort` and added `orderByCmp`.
+  - Replaced manual slicing/dedup with `Array.sliceToArray` and `mo:core/Set`.
+  - Added `queryByIndex` for $O(\log N)$ indexed fluent queries.
+  - Added aggregations & analytics (`sum`, `minBy`, `maxBy`, `groupBy`, `distinctBy`, `pluck`, `map`, `any`, `allMatch`, `last`, `exists`, `isEmpty`).
+  - Added bulk table operations (`findManyByIds`, `countWhere`, `updateMany`, `deleteWhere`, `clear`) with full unit test coverage in `Orm.test.mo`.
+
+### Fixed
+- **`backend/pkg/orm/relation.mo`**: Fixed `Tex` type typo to `Text`.
+- **BSD `grep`/`sed` Linter Bug**: Fixed `[ \t]+$` regex in `ops/scripts/code/motoko/validate-code.sh` to `[[:blank:]]+$` and added `.vals()` and redundant `persistent actor` checks.
+- **Skills & Updater Sync**: Updated `versionStandard`, `codingStandard`, `ormStandard`, `main.mo.tpl`, and `framework-update.sh` to `moc 2.2.7` and `core 2.7.1`.
+
 ## [0.3.4] - 2026-11-23
 
 ### Added

@@ -31,23 +31,23 @@ Internet Computer tooling and client libraries evolve rapidly. Deprecated packag
 
 | Package | Pinned Version | Role / Compatibility Rule |
 |---|---|---|
-| **`@icp-sdk/core`** | `^6.1.1` | **Foundation SDK**. Replaces legacy `@dfinity/agent`, `@dfinity/candid`, `@dfinity/principal`. |
-| **`@icp-sdk/auth`** | `^11.2.0` | **Authentication Client**. Replaces `@dfinity/auth-client`. **Must pair with `@icp-sdk/core` ^6.x**. |
+| **`@icp-sdk/core`** | `^6.1.4` | **Foundation SDK**. Replaces legacy `@dfinity/agent`, `@dfinity/candid`, `@dfinity/principal`. |
+| **`@icp-sdk/auth`** | `^11.3.0` | **Authentication Client**. Replaces `@dfinity/auth-client`. **Must pair with `@icp-sdk/core` ^6.x**. |
 | **`@icp-sdk/signer`** | `^6.1.1` | **Multi-Wallet Transport**. Standardized signer interface (web, extension, URL). |
-| **`next`** | `^15.5.29` | App Router, static export (`output: "export"`), Turbopack support. |
+| **`next`** | `^16.5.0` | App Router, static export (`output: "export"`), Turbopack default. |
 | **`react` & `react-dom`** | `^19.3.1` | React 19 concurrent features and Server Components. |
 | **`tailwindcss`** | `^4.3.5` | Modern CSS-first Tailwind engine via `@tailwindcss/postcss`. |
 | **`@base-ui/react`** | `^1.9.0` | Unstyled headless accessibility primitives. |
-| **`typescript`** | `^5.9.3` | Strict type checking and module resolution. |
+| **`typescript`** | `^7.0.2` | Strict type checking and module resolution. |
 
 ### Backend Tiers (`backend/mops.toml` & `dfx.json`)
 
 | Tool / Package | Version | Invariant |
 |---|---|---|
-| **`moc` (Compiler)** | `1.6.0` | Enhanced Orthogonal Persistence (EOP) enabled by default. |
-| **`mo:core`** | `^2.6.1` | Official pure standard library. Strict ban on deprecated `mo:base`. |
-| **`mops`** | `^1.0.0` | Package manager for Motoko packages. |
-| **`dfx`** | `0.23+` | Replica runner, Wasm compilation, and snapshot manager. |
+| **`moc` (Compiler)** | `2.2.7` | Enhanced Orthogonal Persistence (EOP) by default (`actor`, dot notation, `.values()`). |
+| **`mo:core`** | `^2.7.1` | Official pure standard library (includes `Records`, `Variants`, `Unit`). Strict ban on `mo:base`. |
+| **`mops`** | `^3.5.0` | Package manager for Motoko packages. |
+| **`dfx`** | `0.32.0+` | Replica runner, Wasm compilation, and snapshot manager. |
 
 ---
 
@@ -58,8 +58,8 @@ Never mix `@icp-sdk/auth` 11.x with `@icp-sdk/core` 5.x. Doing so triggers npm `
 ```json
 // CORRECT (frontend/package.json)
 {
-  "@icp-sdk/auth": "^11.2.0",
-  "@icp-sdk/core": "^6.1.1"
+  "@icp-sdk/auth": "^11.3.0",
+  "@icp-sdk/core": "^6.1.4"
 }
 ```
 

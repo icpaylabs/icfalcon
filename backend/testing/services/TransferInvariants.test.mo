@@ -10,7 +10,7 @@ import UserStorage "mo:app/storage/UserStorage";
 import TransactionStorage "mo:app/storage/TransactionStorage";
 import MockLedger "../mocks/MockLedger";
 
-persistent actor class Suite() {
+actor class Suite() {
   func testOverBalance(
     canister : Principal,
     alice : Principal,
@@ -35,7 +35,7 @@ persistent actor class Suite() {
       1_000_000,
     );
     switch (
-      await TransferService.send(transfer, alice, "tx-over", Principal.toText(bob), 1_000_000)
+      await TransferService.send(transfer, alice, "tx-over", bob.toText(), 1_000_000)
     ) {
       case (#ok _) return ?"must reject send when amount leaves no room for fee";
       case (#err _) {};
@@ -71,7 +71,7 @@ persistent actor class Suite() {
       1_000_000,
     );
     switch (
-      await TransferService.send(transfer, alice, "tx-fee-ok", Principal.toText(bob), 500_000)
+      await TransferService.send(transfer, alice, "tx-fee-ok", bob.toText(), 500_000)
     ) {
       case (#err _) return ?"must allow send when balance covers amount + fee";
       case (#ok({ blockIndex })) {
@@ -106,7 +106,7 @@ persistent actor class Suite() {
     );
     await mock.setFailNext(true);
     switch (
-      await TransferService.send(transfer, alice, "tx-fail", Principal.toText(bob), 100_000)
+      await TransferService.send(transfer, alice, "tx-fail", bob.toText(), 100_000)
     ) {
       case (#ok _) return ?"ledger failure must not return ok";
       case (#err _) {};
@@ -142,12 +142,12 @@ persistent actor class Suite() {
       1_000_000,
     );
     switch (
-      await TransferService.send(transfer, alice, "tx-dup", Principal.toText(bob), 100_000)
+      await TransferService.send(transfer, alice, "tx-dup", bob.toText(), 100_000)
     ) {
       case (#err _) return ?"first send should succeed";
       case (#ok({ blockIndex = firstBlock })) {
         switch (
-          await TransferService.execute(transfer, alice, "tx-dup", Principal.toText(bob), 100_000)
+          await TransferService.execute(transfer, alice, "tx-dup", bob.toText(), 100_000)
         ) {
           case (#err _) return ?"duplicate transferId must replay ok";
           case (#ok({ blockIndex = secondBlock })) {
@@ -186,7 +186,7 @@ persistent actor class Suite() {
       1_000_000,
     );
     switch (
-      await TransferService.send(transfer, alice, "tx-internal", Principal.toText(bob), 200_000)
+      await TransferService.send(transfer, alice, "tx-internal", bob.toText(), 200_000)
     ) {
       case (#err _) return ?"internal transfer should succeed";
       case (#ok _) {};
@@ -196,10 +196,10 @@ persistent actor class Suite() {
     var aliceOut = false;
     var bobIn = false;
     var bobDeposit = false;
-    for (tx in aliceRows.vals()) {
+    for (tx in aliceRows.values()) {
       if (tx.id == "tx-internal" and tx.kind == #transferOut) { aliceOut := true };
     };
-    for (tx in bobRows.vals()) {
+    for (tx in bobRows.values()) {
       if (tx.id == "tx-internal-in" and tx.kind == #transferIn) { bobIn := true };
       if (tx.kind == #deposit) { bobDeposit := true };
     };
@@ -287,7 +287,7 @@ persistent actor class Suite() {
         transfer,
         alice,
         "tx-inflight",
-        Principal.toText(bob),
+        bob.toText(),
         100_000,
       )
     ) {

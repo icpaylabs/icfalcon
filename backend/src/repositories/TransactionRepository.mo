@@ -20,7 +20,7 @@ module {
   };
 
   public func remove(store : Transaction.TxStore, id : Text) : () {
-    Map.remove(store, Text.compare, id);
+    store.remove(Text.compare, id);
   };
 
   public func getByTransferId(store : Transaction.TxStore, id : Text) : ?Transaction.TxRecord {
@@ -28,7 +28,7 @@ module {
   };
 
   public func listByUser(store : Transaction.TxStore, user : Principal) : [Transaction.TxRecord] {
-    Array.sort(Transaction.listByUser(store, user), compareTx);
+    Transaction.listByUser(store, user).sort(compareTx);
   };
 
   public func listPage(
@@ -43,7 +43,7 @@ module {
 
   public func sumCompletedIn(store : Transaction.TxStore, user : Principal) : Nat {
     var total = 0;
-    for (tx in listByUser(store, user).vals()) {
+    for (tx in listByUser(store, user).values()) {
       switch (tx.kind, tx.status) {
         case (#transferIn, #completed) { total += tx.amount };
         case (#deposit, #completed) { total += tx.amount };

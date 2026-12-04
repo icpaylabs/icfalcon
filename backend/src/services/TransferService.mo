@@ -159,7 +159,7 @@ module {
       let f = await service.ledger.icrc1_fee();
       (b, f);
     } catch (e) {
-      return Result.err(Result.badRequest, "Ledger call failed: " # Error.message(e));
+      return Result.err(Result.badRequest, "Ledger call failed: " # e.message());
     };
     switch (Transfer.validateRequest(built.req, balance, fee)) {
       case (?message) { return Result.err(Result.badRequest, message) };
@@ -207,7 +207,7 @@ module {
       let f = await service.ledger.icrc1_fee();
       (b, f);
     } catch (e) {
-      return Result.err(Result.badRequest, "Ledger call failed: " # Error.message(e));
+      return Result.err(Result.badRequest, "Ledger call failed: " # e.message());
     };
     switch (Transfer.validateRequest(built.req, balance, fee)) {
       case (?message) { return Result.err(Result.badRequest, message) };
@@ -234,7 +234,7 @@ module {
       Transfer.mapResult(raw);
     } catch (e) {
       TransactionRepo.remove(service.txStore, transferId);
-      return Result.err(Result.badRequest, "Ledger call failed: " # Error.message(e));
+      return Result.err(Result.badRequest, "Ledger call failed: " # e.message());
     };
 
     switch (result) {
@@ -249,7 +249,7 @@ module {
         } else {
           null;
         };
-        for (row in Transfer.recordsForTransfer(built.req, result, fee, recipientUser, now).vals()) {
+        for (row in Transfer.recordsForTransfer(built.req, result, fee, recipientUser, now).values()) {
           TransactionRepo.insert(service.txStore, row);
         };
         Result.ok({ transferId; blockIndex });

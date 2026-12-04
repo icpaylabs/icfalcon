@@ -120,8 +120,8 @@ format_fix_file() {
   fi
 
   # 2. Strip trailing whitespace
-  if grep -qE '[ \t]+$' "$file" 2>/dev/null; then
-    sed -E 's/[ \t]+$//' "$file" > "${file}.tmp" && mv "${file}.tmp" "$file"
+  if grep -qE '[[:blank:]]+$' "$file" 2>/dev/null; then
+    sed -E 's/[[:blank:]]+$//' "$file" > "${file}.tmp" && mv "${file}.tmp" "$file"
     changed=true
   fi
 
@@ -180,8 +180,8 @@ for file in "${MO_FILES[@]}"; do
   fi
 
   # Trailing whitespace
-  if grep -qE '[ \t]+$' "$file" 2>/dev/null; then
-    err "$file_rel — Contains trailing whitespace on lines: $(grep -nE '[ \t]+$' "$file" | head -3 | cut -d: -f1 | tr '\n' ',' | sed 's/,$//')"
+  if grep -qE '[[:blank:]]+$' "$file" 2>/dev/null; then
+    err "$file_rel — Contains trailing whitespace on lines: $(grep -nE '[[:blank:]]+$' "$file" | head -3 | cut -d: -f1 | tr '\n' ',' | sed 's/,$//')"
   fi
 
   # Missing final newline
@@ -227,6 +227,9 @@ for file in "${MO_FILES[@]}"; do
   fi
   if grep -qE 'Array\.fromVarArray[[:space:]]*(<|\()' "$file" 2>/dev/null; then
     warn "$file_rel — Uses deprecated 'Array.fromVarArray'. Prefer 'VarArray.toArray' (mo:core 2.x)"
+  fi
+  if grep -qE '\.vals[[:space:]]*\(\)' "$file" 2>/dev/null; then
+    warn "$file_rel — Member '.vals()' is deprecated in moc 2.2+. Use '.values()' instead"
   fi
 
   # --- Check 4: Architecture Layering Rules ---
@@ -279,11 +282,13 @@ for file in "${MO_FILES[@]}"; do
 
   # --- Check 6: Actor & Upgrade Safety ---
   if [[ "$filename" == "main.mo" ]]; then
-    if ! grep -qE 'persistent[[:space:]]+actor' "$file" 2>/dev/null; then
-      warn "$file_rel — Should declare 'persistent actor' for native upgrade persistence"
+    if grep -qE 'persistent[[:space:]]+actor' "$file" 2>/dev/null; then
+      warn "$file_rel — Redundant 'persistent' keyword on actor (Motoko 2.x actors are persistent by default; use 'actor')"
+    elif ! grep -qE '(^|[[:space:]])actor([[:space:]]|\{|$)' "$file" 2>/dev/null; then
+      warn "$file_rel — Should declare 'actor' in main.mo"
     fi
     if grep -qE 'system[[:space:]]+func[[:space:]]+(preupgrade|postupgrade)' "$file" 2>/dev/null; then
-      warn "$file_rel — Detected manual preupgrade/postupgrade in persistent actor. Ensure stable data uses persistent memory"
+      warn "$file_rel — Detected manual preupgrade/postupgrade. Ensure stable data uses native orthogonal persistence"
     fi
   fi
 

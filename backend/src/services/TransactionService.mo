@@ -57,7 +57,7 @@ module {
     };
 
     let page = TransactionRepo.listPage(service.txStore, caller, offset, limit);
-    let items = Array.map(page.items, toView);
+    let items = page.items.map(toView);
     Result.ok({ items; total = page.total });
   };
 };

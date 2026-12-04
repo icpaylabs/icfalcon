@@ -3,7 +3,7 @@ import Iter "mo:core/Iter";
 
 module {
   public func joinRow(fields : [Text]) : Text {
-    Text.join(fields.vals(), ",");
+    Text.join(fields.values(), ",");
   };
   public func splitRow(row : Text) : [Text] {
     Iter.toArray<Text>(Text.split(row, #char ','));

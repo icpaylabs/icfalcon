@@ -1,3 +1,4 @@
+import Array "mo:core/Array";
 import Result "mo:core/Result";
 import Types "./types";
 import Index "./index";
@@ -45,6 +46,22 @@ module {
 
     public func findManyByIndex(indexName : Text, value : Text) : [T] {
       manager.getByGroup(indexName, value);
+    };
+
+    // Indexed O(log N) lookup returning a fluent Query<T> builder
+    public func queryByIndex(indexName : Text, value : Text) : Query.Query<T> {
+      Query.Query<T>(manager.getByGroup(indexName, value));
+    };
+
+    public func findManyByIds(ids : [Types.RecordId]) : [T] {
+      var results : [T] = [];
+      for (id in ids.values()) {
+        switch (manager.get(id)) {
+          case (?rec) { results := Array.concat<T>(results, [rec]) };
+          case (null) {};
+        };
+      };
+      results;
     };
 
     public func update(id : Types.RecordId, updater : T -> T) : Result.Result<T, Text> {
@@ -105,6 +122,43 @@ module {
 
     public func where(predicate : T -> Bool) : Query.Query<T> {
       Query.Query<T>(manager.all()).where(predicate);
+    };
+
+    public func countWhere(predicate : T -> Bool) : Nat {
+      Query.Query<T>(manager.all()).where(predicate).count();
+    };
+
+    public func sum(fn : T -> Nat) : Nat {
+      Query.Query<T>(manager.all()).sum(fn);
+    };
+
+    public func updateMany(predicate : T -> Bool, updater : T -> T) : Result.Result<Nat, Text> {
+      let targets = Query.Query<T>(manager.all()).where(predicate).toArray();
+      var updatedCount : Nat = 0;
+      for (oldRecord in targets.values()) {
+        let updated = updater(oldRecord);
+        switch (manager.update(oldRecord, updated)) {
+          case (#ok(_)) { updatedCount += 1 };
+          case (#err(msg)) { return #err(msg) };
+        };
+      };
+      #ok(updatedCount);
+    };
+
+    public func deleteWhere(predicate : T -> Bool) : Result.Result<Nat, Text> {
+      let targets = Query.Query<T>(manager.all()).where(predicate).toArray();
+      var deletedCount : Nat = 0;
+      for (rec in targets.values()) {
+        switch (manager.delete(rec)) {
+          case (#ok(())) { deletedCount += 1 };
+          case (#err(msg)) { return #err(msg) };
+        };
+      };
+      #ok(deletedCount);
+    };
+
+    public func clear() : () {
+      manager.clear();
     };
   };
 };

@@ -20,9 +20,10 @@ Architecture: [`skills/layeringStandard/SKILL.md`](../layeringStandard/SKILL.md)
 
 | Use | Don't use |
 |---|---|
-| `mo:core` (2.x) | `mo:base` (deprecated) |
-| Contextual dot: `map.get(k)`, `list.add(x)` | Module-first: `Map.get(map, k)` |
-| `persistent actor` in `main.mo` | Manual `stable var` serialisation |
+| `mo:core` (2.7+) | `mo:base` (deprecated) |
+| Contextual dot: `map.get(k)`, `list.add(x)`, `p.toText()` | Module-first: `Map.get(map, k)`, `Principal.toText(p)` |
+| `.values()` on collections/arrays | `.vals()` (deprecated `M0269` in `moc 2.2+`) |
+| `actor` in `main.mo` (persistent by default in `moc 2.x`) | `persistent actor` (redundant `M0217`) or manual `stable var` |
 | `(with migration = …)` for upgrades | `preupgrade` / `postupgrade` for data |
 
 Import `Map` in any file that calls `.remove` on a map — otherwise the compiler
@@ -45,6 +46,7 @@ When writing Motoko using `mo:core` (2.x), always use modern standard library me
 | Iter to Array | `Iter.toArray(iter)` | `Array.fromIter(iter)` | `Array.fromIter` is deprecated in favor of `Iter.toArray` |
 | VarArray to Array | `VarArray.toArray(varArr)` | `Array.fromVarArray(varArr)` | `Array.fromVarArray` is deprecated in favor of `VarArray.toArray` |
 | List | `mo:core/List` or `mo:core/pure/List` | `mo:base/List` | Use `list.add` / `list.put`, never `push` |
+| Implicit `Records` / `Variants` / `Unit` | `import Records "mo:core/Records"` | Manual record `toText` / `equal` | Derives `toText`, `equal`, and `compare` for records & variants (`mo:core 2.7+`) |
 
 ---
 

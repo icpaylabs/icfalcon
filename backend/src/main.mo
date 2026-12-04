@@ -21,7 +21,7 @@ import TransferService "services/TransferService";
 import TransactionService "services/TransactionService";
 import MiddlewareAuth "middleware/Auth";
 
-persistent actor App {
+actor App {
   transient let mwConfig = MiddlewareAuth.prodConfig();
   let canisterId = Principal.fromActor(App);
 

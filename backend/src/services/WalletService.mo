@@ -28,7 +28,7 @@ module {
     ledgerId : Principal,
     canisterId : Principal,
   ) : WalletService {
-    let ledger : Icrc1.LedgerActor = actor (Principal.toText(ledgerId));
+    let ledger : Icrc1.LedgerActor = actor (ledgerId.toText());
     createWithLedger(registry, users, ledgerId, canisterId, ledger);
   };
 
@@ -56,7 +56,7 @@ module {
       icrcOwner = info.icrcAccount.owner;
       icrcSubaccount = switch (info.icrcAccount.subaccount) {
         case (null) null;
-        case (?sub) ?Array.toBlob(sub);
+        case (?sub) ?sub.toBlob();
       };
       accountIdHex = info.accountIdHex;
       qrPayload = info.qrPayload;

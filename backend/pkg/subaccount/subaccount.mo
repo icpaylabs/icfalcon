@@ -25,7 +25,7 @@ module {
   public func toHex(s : Subaccount) : Text {
     let chars = "0123456789abcdef";
     var out = "";
-    for (b in s.vals()) {
+    for (b in s.values()) {
       let byte = Nat8.toNat(b);
       out #= charAt(chars, byte / 16) # charAt(chars, byte % 16);
     };

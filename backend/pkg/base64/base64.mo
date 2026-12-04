@@ -7,7 +7,7 @@ module {
   public func toHex(bytes : [Nat8]) : Text {
     let chars = "0123456789abcdef";
     var out = "";
-    for (b in bytes.vals()) {
+    for (b in bytes.values()) {
       let n = Nat8.toNat(b);
       out #= charAt(chars, n / 16) # charAt(chars, n % 16);
     };

@@ -65,7 +65,7 @@ module {
 
   func toProfile(user : Types.User) : Types.UserProfile {
     {
-      principal = Principal.toText(user.id);
+      principal = user.id.toText();
       username = user.username;
       role = Rbac.toText(user.role);
       createdAt = user.createdAt;

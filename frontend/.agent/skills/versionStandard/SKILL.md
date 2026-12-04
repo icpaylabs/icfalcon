@@ -29,16 +29,16 @@ Frontend Internet Computer applications depend on seamless interoperability betw
 
 | Package | Pinned Version | Layer | Role & Invariant |
 |---|---|---|---|
-| **`@icp-sdk/core`** | `^6.1.1` | SDK Core | HttpAgent, Principal, Candid IDL, bls12381 cryptography. Replaces `@dfinity/agent`, `@dfinity/candid`, `@dfinity/principal`. |
-| **`@icp-sdk/auth`** | `^11.2.0` | Auth | Internet Identity client and delegation storage. **Strict peer dependency on `@icp-sdk/core` ^6.x**. |
+| **`@icp-sdk/core`** | `^6.1.4` | SDK Core | HttpAgent, Principal, Candid IDL, bls12381 cryptography. Replaces `@dfinity/agent`, `@dfinity/candid`, `@dfinity/principal`. |
+| **`@icp-sdk/auth`** | `^11.3.0` | Auth | Internet Identity client and delegation storage. **Strict peer dependency on `@icp-sdk/core` ^6.x**. |
 | **`@icp-sdk/signer`** | `^6.1.1` | Signer | Multi-wallet signer standard (window, popup, transport). |
-| **`next`** | `^15.5.29` | Framework | Next.js App Router with static HTML export (`output: "export"`). |
+| **`next`** | `^16.5.0` | Framework | Next.js App Router with static HTML export (`output: "export"`). |
 | **`react` & `react-dom`** | `^19.3.1` | UI Library | React 19 concurrent runtime and React Server Component primitives. |
-| **`@types/react`** | `^19.3.0` | Types | Strict TypeScript definitions matching React 19 runtime. |
+| **`@types/react`** | `^19.3.3` | Types | Strict TypeScript definitions matching React 19 runtime. |
 | **`@tailwindcss/postcss`** | `^4.3.5` | Styling | Tailwind CSS v4 CSS-first compiler plugin. |
 | **`tailwindcss`** | `^4.3.5` | Styling | Tailwind CSS v4 utility runtime. |
 | **`@base-ui/react`** | `^1.9.0` | Primitives | Accessible headless UI components powering shadcn blocks. |
-| **`typescript`** | `^5.9.3` | Language | Strict typechecking and ES module resolution. |
+| **`typescript`** | `^7.0.2` | Language | Strict typechecking and ES module resolution. |
 
 ---
 
@@ -50,8 +50,8 @@ Never install `@icp-sdk/auth` v11 alongside `@icp-sdk/core` v5. Npm will throw `
 // CORRECT (frontend/package.json)
 {
   "dependencies": {
-    "@icp-sdk/auth": "^11.2.0",
-    "@icp-sdk/core": "^6.1.1"
+    "@icp-sdk/auth": "^11.3.0",
+    "@icp-sdk/core": "^6.1.4"
   }
 }
 ```

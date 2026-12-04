@@ -9,7 +9,7 @@ module {
     parent : Parent,
     parentKey : Parent -> Types.RecordId,
     childTable : Table.Table<Child>,
-    foreignKeyIndexName : Tex
+    foreignKeyIndexName : Text
   ) : [Child] {
     let pKey = parentKey(parent);
     childTable.findManyByIndex(foreignKeyIndexName, pKey);
@@ -20,7 +20,7 @@ module {
     parent : Parent,
     parentKey : Parent -> Types.RecordId,
     childTable : Table.Table<Child>,
-    foreignKeyIndexName : Tex
+    foreignKeyIndexName : Text
   ) : ?Child {
     let pKey = parentKey(parent);
     let children = childTable.findManyByIndex(foreignKeyIndexName, pKey);
@@ -82,7 +82,7 @@ module {
     parentTable : Table.Table<Parent>,
     parentId : Types.RecordId,
     childTable : Table.Table<Child>,
-    foreignKeyIndexName : Tex
+    foreignKeyIndexName : Text
   ) : Result.Result<Parent, Text> {
     let children = childTable.findManyByIndex(foreignKeyIndexName, parentId);
     if (children.size() > 0) {

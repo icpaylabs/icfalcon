@@ -1,6 +1,6 @@
 {
   "name": "create-icfalcon",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "description": "Scaffold an IcFalcon Internet Computer app in one command — Motoko backend, Next.js frontend, falcon CLI.",
   "license": "MIT",
   "author": "prasangapokharel",

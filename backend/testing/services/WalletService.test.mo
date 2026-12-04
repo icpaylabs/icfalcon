@@ -6,7 +6,7 @@ import WalletStorage "mo:app/storage/WalletStorage";
 import UserStorage "mo:app/storage/UserStorage";
 import MockLedger "../mocks/MockLedger";
 
-persistent actor class Suite() {
+actor class Suite() {
   public func run() : async ?Text {
     let registry = WalletStorage.createRegistry();
     let users = UserStorage.createUserMap();

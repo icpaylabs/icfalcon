@@ -277,6 +277,12 @@ module {
       Iter.toArray<T>(Map.values(store));
     };
 
+    public func clear() : () {
+      Map.clear(store);
+      for (m in Map.values(uniqueIndices)) { Map.clear(m) };
+      for (m in Map.values(groupIndices)) { Map.clear(m) };
+    };
+
     public func count() : Nat {
       Map.size(store);
     };

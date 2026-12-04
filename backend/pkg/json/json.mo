@@ -12,7 +12,7 @@ module {
   func joinFields(fields : [(Text, Text)]) : Text {
     var out = "";
     var first = true;
-    for ((k, v) in fields.vals()) {
+    for ((k, v) in fields.values()) {
       if (not first) { out #= "," };
       out #= "\"" # k # "\":" # v;
       first := false;
