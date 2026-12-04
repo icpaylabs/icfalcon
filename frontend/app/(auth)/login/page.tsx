@@ -318,7 +318,7 @@ export default function LoginPage() {
             icpay.cloud
           </a>
           <a
-            href="https://github.com/prasangaramanpokharel/icfalcon"
+            href="https://github.com/icpaylabs/icfalcon"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-foreground transition-colors"

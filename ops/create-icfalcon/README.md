@@ -4,7 +4,7 @@
 
 # create-icfalcon
 
-Scaffold an [IcFalcon](https://github.com/prasangaramanpokharel/icfalcon) app — Motoko backend, Next.js frontend, `falcon` CLI.
+Scaffold an [IcFalcon](https://github.com/icpaylabs/icfalcon) app — Motoko backend, Next.js frontend, `falcon` CLI.
 
 ## Usage
 
@@ -40,5 +40,5 @@ Install these **before** running `npm create`:
 ## Links
 
 - Website: https://icpay.cloud/icfalcon
-- GitHub: https://github.com/prasangaramanpokharel/icfalcon
-- Docs: https://github.com/prasangaramanpokharel/icfalcon/tree/main/docs
+- GitHub: https://github.com/icpaylabs/icfalcon
+- Docs: https://github.com/icpaylabs/icfalcon/tree/main/docs

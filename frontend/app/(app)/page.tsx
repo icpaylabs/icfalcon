@@ -51,7 +51,7 @@ export default function HomePage() {
             Website
           </a>
           <a
-            href="https://github.com/prasangaramanpokharel/icfalcon#readme"
+            href="https://github.com/icpaylabs/icfalcon#readme"
             target="_blank"
             rel="noopener noreferrer"
             className={cn(buttonVariants({ variant: "ghost", size: "sm" }))}
@@ -95,7 +95,7 @@ export default function HomePage() {
             Website
           </a>
           <a
-            href="https://github.com/prasangaramanpokharel/icfalcon#readme"
+            href="https://github.com/icpaylabs/icfalcon#readme"
             target="_blank"
             rel="noopener noreferrer"
             className={cn(buttonVariants({ variant: "outline", size: "sm" }))}

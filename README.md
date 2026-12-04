@@ -68,7 +68,7 @@ Installs the CLI, sets up backend + frontend, deploys locally, and starts the de
 **Option B — git clone**
 
 ```bash
-git clone https://github.com/prasangaramanpokharel/icfalcon.git
+git clone https://github.com/icpaylabs/icfalcon.git
 cd IcFalcon
 ./ops/install.sh
 falcon s:init

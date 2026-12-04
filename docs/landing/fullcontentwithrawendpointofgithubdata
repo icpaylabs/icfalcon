@@ -14,18 +14,18 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/icfalcon"><img src="https://img.shields.io/npm/v/icfalcon?color=0070f3&label=icfalcon" alt="npm version" /></a>
   <a href="https://www.npmjs.com/package/create-icfalcon"><img src="https://img.shields.io/npm/v/create-icfalcon?color=22c55e&label=create-icfalcon" alt="create-icfalcon" /></a>
-  <a href="https://github.com/prasangaramanpokharel/icfalcon/releases"><img src="https://img.shields.io/github/v/release/prasangaramanpokharel/icfalcon?color=a855f7&label=github%20release" alt="GitHub release" /></a>
-  <a href="https://github.com/prasangaramanpokharel/icfalcon/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License" /></a>
+  <a href="https://github.com/icpaylabs/icfalcon/releases"><img src="https://img.shields.io/github/v/release/icpaylabs/icfalcon?color=a855f7&label=github%20release" alt="GitHub release" /></a>
+  <a href="https://github.com/icpaylabs/icfalcon/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License" /></a>
   <a href="https://mops.one/core"><img src="https://img.shields.io/badge/mops-mo%3Acore%402.6.1-orange" alt="mo:core" /></a>
   <a href="https://github.com/dfinity/motoko/releases/tag/1.6.0"><img src="https://img.shields.io/badge/motoko-1.6.0-cyan" alt="Motoko compiler" /></a>
 </p>
 
 <p align="center">
   <a href="https://icpay.cloud/icfalcon">Official Website</a> ·
-  <a href="https://github.com/prasangaramanpokharel/icfalcon#readme">GitHub Repo</a> ·
-  <a href="https://github.com/prasangaramanpokharel/icfalcon/releases">Releases</a> ·
+  <a href="https://github.com/icpaylabs/icfalcon#readme">GitHub Repo</a> ·
+  <a href="https://github.com/icpaylabs/icfalcon/releases">Releases</a> ·
   <a href="https://github.com/prasangapokharel/icp-hub">icp-hub Packages</a> ·
-  <a href="https://raw.githubusercontent.com/prasangaramanpokharel/icfalcon/main/docs/landing/fullcontentwithrawendpointofgithubdata.md">Raw GitHub Endpoint</a>
+  <a href="https://raw.githubusercontent.com/icpaylabs/icfalcon/main/docs/landing/fullcontentwithrawendpointofgithubdata.md">Raw GitHub Endpoint</a>
 </p>
 
 ---
@@ -33,7 +33,7 @@
 > ### 📡 Raw Endpoint API
 > This comprehensive document is available via direct raw GitHub fetch for external apps, landing pages, documentation aggregators, and developer tools:
 > ```bash
-> curl -fsSL https://raw.githubusercontent.com/prasangaramanpokharel/icfalcon/main/docs/landing/fullcontentwithrawendpointofgithubdata.md
+> curl -fsSL https://raw.githubusercontent.com/icpaylabs/icfalcon/main/docs/landing/fullcontentwithrawendpointofgithubdata.md
 > ```
 
 ---
@@ -559,11 +559,11 @@ Canisters built successfully
 ## Official Links & Resources
 
 - **Official Website**: [https://icpay.cloud/icfalcon](https://icpay.cloud/icfalcon)
-- **GitHub Repository**: [https://github.com/prasangaramanpokharel/icfalcon](https://github.com/prasangaramanpokharel/icfalcon)
+- **GitHub Repository**: [https://github.com/icpaylabs/icfalcon](https://github.com/icpaylabs/icfalcon)
 - **NPM Package (CLI)**: [https://www.npmjs.com/package/icfalcon](https://www.npmjs.com/package/icfalcon)
 - **NPM Package (Scaffolder)**: [https://www.npmjs.com/package/create-icfalcon](https://www.npmjs.com/package/create-icfalcon)
 - **Package Registry**: [https://github.com/prasangapokharel/icp-hub](https://github.com/prasangapokharel/icp-hub)
-- **Raw GitHub Markdown Endpoint**: [https://raw.githubusercontent.com/prasangaramanpokharel/icfalcon/main/docs/landing/fullcontentwithrawendpointofgithubdata.md](https://raw.githubusercontent.com/prasangaramanpokharel/icfalcon/main/docs/landing/fullcontentwithrawendpointofgithubdata.md)
+- **Raw GitHub Markdown Endpoint**: [https://raw.githubusercontent.com/icpaylabs/icfalcon/main/docs/landing/fullcontentwithrawendpointofgithubdata.md](https://raw.githubusercontent.com/icpaylabs/icfalcon/main/docs/landing/fullcontentwithrawendpointofgithubdata.md)
 
 ---
 

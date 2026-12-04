@@ -6,11 +6,11 @@
   "author": "prasangapokharel",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/prasangaramanpokharel/icfalcon.git"
+    "url": "git+https://github.com/icpaylabs/icfalcon.git"
   },
   "homepage": "https://icpay.cloud/icfalcon",
   "bugs": {
-    "url": "https://github.com/prasangaramanpokharel/icfalcon/issues"
+    "url": "https://github.com/icpaylabs/icfalcon/issues"
   },
   "keywords": [
     "icfalcon",

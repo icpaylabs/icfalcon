@@ -14,7 +14,7 @@ prog_header "Updating IcFalcon Framework"
 IS_OFFICIAL_REPO=false
 if [[ -d "$ROOT/.git" ]]; then
   ORIGIN_URL="$(git -C "$ROOT" remote get-url origin 2>/dev/null || true)"
-  if [[ "$ORIGIN_URL" == *"prasangaramanpokharel/icfalcon"* ]]; then
+  if [[ "$ORIGIN_URL" == *"icpaylabs/icfalcon"* || "$ORIGIN_URL" == *"prasangaramanpokharel/icfalcon"* ]]; then
     IS_OFFICIAL_REPO=true
   fi
 fi
@@ -26,7 +26,7 @@ else
   prog_run "Fetching latest framework assets from GitHub" bash -c '
     TMP_DIR=$(mktemp -d)
     trap "rm -rf $TMP_DIR" EXIT
-    curl -fsSL https://codeload.github.com/prasangaramanpokharel/icfalcon/tar.gz/refs/heads/main | tar -xz -C "$TMP_DIR"
+    curl -fsSL https://codeload.github.com/icpaylabs/icfalcon/tar.gz/refs/heads/main | tar -xz -C "$TMP_DIR"
     EXTRACTED="$TMP_DIR/icfalcon-main"
     if [[ -d "$EXTRACTED" ]]; then
       if command -v rsync >/dev/null 2>&1; then
