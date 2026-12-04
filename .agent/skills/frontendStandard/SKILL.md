@@ -164,6 +164,8 @@ export function useFeatures() {
 
 Import: `@/hooks/<feature>/use<Name>`
 
+- **Hydration-safe `localStorage` SWR `fallbackData`**: Guard any `localStorage` reads used as SWR `fallbackData` with `useSyncExternalStore` (returning `undefined` on the server snapshot) to prevent SSR/client hydration mismatches on static-exported pages.
+
 SWR reference: [`frontend/.agent/skills/swrOfficialStandard/SKILL.md`](../../../frontend/.agent/skills/swrOfficialStandard/SKILL.md)
 
 ---
@@ -208,6 +210,9 @@ Default to Server Components. `"use client"` on the smallest leaf that needs sta
 ## app/
 
 Static export (`output: "export"`). Route groups: `app/(app)/`, `app/(auth)/`.
+
+- **Never enable `experimental.inlineCss: true`** in `next.config.ts`: Prevents ~679 KB/page CSS duplication across static `.html`/`.txt` files, keeping `frontend/out/` compact (~114 MB vs ~489 MB) and avoiding `IC0207` out-of-cycles errors on asset canisters.
+- **Use query params (`?id=...`), never dynamic `[slug]` or runtime `/api/*` routes**: Ensures full compatibility with `ICP_STATIC_EXPORT=1` (`output: "export"`), where `app/api/` is stashed and there is no Node.js runtime.
 
 Pages compose feature components — no business logic in `page.tsx`.
 

@@ -145,11 +145,20 @@ NEXT_PUBLIC_CANISTER_ID=<mainnet_canister_id>
 NEXT_PUBLIC_IC_HOST=https://icp-api.io
 NEXT_PUBLIC_II_URL=https://identity.ic0.app
 
-# 2. Build production static bundle
+# 2. Build production static bundle (keep experimental.inlineCss disabled!)
 falcon f:build
 
-# 3. Ship assets to asset canister or static host (Vercel, Fleek, Cloudflare Pages)
+# 3. Ship assets to asset canister or static host
+#    If using an asset canister script (e.g. backend/scripts/deploy-frontend.sh):
+#    cd backend && bash scripts/deploy-frontend.sh
+#    Verify /.well-known/ (e.g. ii-alternative-origins / ic-domains) after deploy.
 ```
+
+> [!WARNING]
+> **Static Export & Asset Canister Guardrails:**
+> - **Never enable `experimental.inlineCss: true`** in `next.config.ts`: Prevents ~679 KB/page CSS duplication across static `.html`/`.txt` files, keeping `frontend/out/` compact (~114 MB vs ~489 MB) and avoiding `IC0207` out-of-cycles errors.
+> - **Use query params (`?id=...`), not dynamic `[slug]` or `/api/*` routes**: Required for `ICP_STATIC_EXPORT=1` (`output: "export"`).
+> - **Safe frontend-only reinstall**: Use `icp` for cycles/top-ups/status. Only use `--mode reinstall` on the **frontend asset canister** (never on the backend canister) when resetting asset memory spikes.
 
 ---
 
