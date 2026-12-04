@@ -2,6 +2,11 @@
 
 All notable changes to IcFalcon are documented here.
 
+## [0.3.6] - 2026-12-04
+
+### Changed
+- **Official Repository Transfer (`icpaylabs/icfalcon`)**: Updated repository ownership, npm metadata (`repository`, `bugs`), `create-icfalcon` clone URL, `falcon update` bundle source, and documentation links to `https://github.com/icpaylabs/icfalcon`.
+
 ## [0.3.5] - 2026-12-04
 
 ### Added
