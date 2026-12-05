@@ -2,6 +2,18 @@
 
 All notable changes to IcFalcon are documented here.
 
+## [0.3.7] - 2026-12-05
+
+### Added
+- **`performanceStandard` Skill**: Added comprehensive backend performance, caching, latency optimization, and benchmarking guide (`.agent/skills/performanceStandard/SKILL.md`), wired into `.agent/SKILLS.md` and `AGENTS.md`.
+- **Static Export & Asset Canister Guardrails**: Added `experimental.inlineCss: false`, query-param routing (`?id=...`), `useSyncExternalStore` SWR hydration, and safe frontend-only `--mode reinstall` rules to `frontendStandard` and `deployStandard`.
+- **Full Skill Sync in `falcon update`**: Updated `ops/scripts/framework-update.sh` to automatically sync `backend/.agent/` and `frontend/.agent/` alongside `.agent/`.
+
+### Performance
+- **FalconORM Group Indices (`mo:core/Set`)**: Upgraded `groupIndices` in `backend/pkg/orm/` from `[Text]` arrays to `Set.Set<Text>`, eliminating $O(N^2)$ array copies on hot foreign-key inserts/updates/deletes.
+- **$O(1)$ Doubly-Linked `LruCache`**: Replaced $O(N)$ timestamp-scan eviction in `backend/pkg/lru-cache/lru-cache.mo` with an intrusive doubly-linked list + `Map` for $O(1)$ eviction/promotion and deterministic LRU accuracy.
+- **TTL `Cache` Cleanup**: Added lazy expired-key deletion in `Cache.get`, plus `delete`, `size`, and `prune` helpers in `backend/pkg/cache/cache.mo`.
+
 ## [0.3.6] - 2026-12-04
 
 ### Changed
