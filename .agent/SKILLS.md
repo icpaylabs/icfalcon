@@ -59,6 +59,7 @@ Also runs as the first step of `falcon p:check`.
 | Hub packages & modules | [`packageStandard/SKILL.md`](skills/packageStandard/SKILL.md) |
 | Multi-canister event mesh | [`falconUniverseStandard/SKILL.md`](skills/falconUniverseStandard/SKILL.md) |
 | ORM & 3NF database models | [`ormStandard/SKILL.md`](skills/ormStandard/SKILL.md) |
+| Performance, caching & benchmarks | [`performanceStandard/SKILL.md`](skills/performanceStandard/SKILL.md) |
 | Cycle costs & pricing | [`cycleCostStandard/SKILL.md`](skills/cycleCostStandard/SKILL.md) |
 | Version & dependency standard | [`versionStandard/SKILL.md`](skills/versionStandard/SKILL.md) |
 | Safety guardrails & restrictions | [`restrictionStandard/SKILL.md`](skills/restrictionStandard/SKILL.md) |

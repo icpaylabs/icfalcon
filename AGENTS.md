@@ -65,6 +65,7 @@ falcon p:check --local      # skills + code audit + backend + frontend build
 | Hub packages / modules | `.agent/skills/packageStandard/SKILL.md` |
 | Multi-canister mesh | `.agent/skills/falconUniverseStandard/SKILL.md` |
 | ORM / 3NF models | `.agent/skills/ormStandard/SKILL.md` |
+| Performance & caching | `.agent/skills/performanceStandard/SKILL.md` |
 | Code style | `.agent/skills/codingStandard/SKILL.md` |
 | Errors | `.agent/skills/errorHandlingStandard/SKILL.md` |
 | Migrations | `.agent/skills/migrationStandard/SKILL.md` |
