@@ -33,10 +33,20 @@ else
         rsync -a "$EXTRACTED/ops/" "$FALCON_ROOT/ops/"
         rsync -a "$EXTRACTED/.agent/" "$FALCON_ROOT/.agent/"
         rsync -a "$EXTRACTED/backend/pkg/" "$FALCON_ROOT/backend/pkg/"
+        [[ -d "$EXTRACTED/backend/.agent" ]] && rsync -a "$EXTRACTED/backend/.agent/" "$FALCON_ROOT/backend/.agent/"
+        [[ -d "$EXTRACTED/frontend/.agent" ]] && rsync -a "$EXTRACTED/frontend/.agent/" "$FALCON_ROOT/frontend/.agent/"
       else
         cp -R "$EXTRACTED/ops/"* "$FALCON_ROOT/ops/"
         cp -R "$EXTRACTED/.agent/"* "$FALCON_ROOT/.agent/"
         cp -R "$EXTRACTED/backend/pkg/"* "$FALCON_ROOT/backend/pkg/"
+        if [[ -d "$EXTRACTED/backend/.agent" ]]; then
+          mkdir -p "$FALCON_ROOT/backend/.agent"
+          cp -R "$EXTRACTED/backend/.agent/"* "$FALCON_ROOT/backend/.agent/"
+        fi
+        if [[ -d "$EXTRACTED/frontend/.agent" ]]; then
+          mkdir -p "$FALCON_ROOT/frontend/.agent"
+          cp -R "$EXTRACTED/frontend/.agent/"* "$FALCON_ROOT/frontend/.agent/"
+        fi
       fi
     fi
   '
