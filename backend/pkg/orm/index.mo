@@ -2,6 +2,7 @@ import Array "mo:core/Array";
 import Iter "mo:core/Iter";
 import Map "mo:core/Map";
 import Result "mo:core/Result";
+import Set "mo:core/Set";
 import Text "mo:core/Text";
 import Types "./types";
 
@@ -13,7 +14,7 @@ module {
         (
           Map.empty<Text, T>(),
           Map.empty<Text, Map.Map<Text, Text>>(),
-          Map.empty<Text, Map.Map<Text, [Text]>>(),
+          Map.empty<Text, Map.Map<Text, Set.Set<Text>>>(),
         )
       };
     };
@@ -28,9 +29,27 @@ module {
         };
         case (#foreignKey or #index) {
           if (not Map.containsKey(groupIndices, Text.compare, idx.name)) {
-            Map.add(groupIndices, Text.compare, idx.name, Map.empty<Text, [Text]>());
+            Map.add(groupIndices, Text.compare, idx.name, Map.empty<Text, Set.Set<Text>>());
           };
         };
+      };
+    };
+
+    func addToGroup(subMap : Map.Map<Text, Set.Set<Text>>, key : Text, id : Text) : () {
+      let bucket = switch (Map.get(subMap, Text.compare, key)) {
+        case (?s) { s };
+        case (null) { let s = Set.empty<Text>(); Map.add(subMap, Text.compare, key, s); s };
+      };
+      Set.add(bucket, Text.compare, id);
+    };
+
+    func removeFromGroup(subMap : Map.Map<Text, Set.Set<Text>>, key : Text, id : Text) : () {
+      switch (Map.get(subMap, Text.compare, key)) {
+        case (?bucket) {
+          Set.remove(bucket, Text.compare, id);
+          if (Set.isEmpty(bucket)) { Map.remove(subMap, Text.compare, key) };
+        };
+        case (null) {};
       };
     };
 
@@ -76,13 +95,7 @@ module {
           };
           case (#foreignKey or #index) {
             switch (Map.get(groupIndices, Text.compare, idx.name)) {
-              case (?subMap) {
-                let existing = switch (Map.get(subMap, Text.compare, key)) {
-                  case (?list) { list };
-                  case (null) { [] };
-                };
-                Map.add(subMap, Text.compare, key, Array.concat(existing, [id]));
-              };
+              case (?subMap) { addToGroup(subMap, key, id) };
               case (null) {};
             };
           };
@@ -140,10 +153,10 @@ module {
         case (?subMap) {
           switch (Map.get(subMap, Text.compare, value)) {
             case (null) { [] };
-            case (?ids) {
-              Array.filterMap<Text, T>(ids, func(id : Text) : ?T {
+            case (?bucket) {
+              Iter.toArray<T>(Iter.filterMap<Text, T>(Set.values(bucket), func(id : Text) : ?T {
                 Map.get(store, Text.compare, id);
-              });
+              }));
             };
           };
         };
@@ -197,24 +210,8 @@ module {
             case (#foreignKey or #index) {
               switch (Map.get(groupIndices, Text.compare, idx.name)) {
                 case (?subMap) {
-                  // Remove from old group
-                  switch (Map.get(subMap, Text.compare, oldKey)) {
-                    case (?oldList) {
-                      let filtered = Array.filter<Text>(oldList, func(elem : Text) : Bool { elem != id });
-                      if (filtered.size() == 0) {
-                        Map.remove(subMap, Text.compare, oldKey);
-                      } else {
-                        Map.add(subMap, Text.compare, oldKey, filtered);
-                      };
-                    };
-                    case (null) {};
-                  };
-                  // Add to new group
-                  let existing = switch (Map.get(subMap, Text.compare, newKey)) {
-                    case (?list) { list };
-                    case (null) { [] };
-                  };
-                  Map.add(subMap, Text.compare, newKey, Array.concat(existing, [id]));
+                  removeFromGroup(subMap, oldKey, id);
+                  addToGroup(subMap, newKey, id);
                 };
                 case (null) {};
               };
@@ -251,19 +248,7 @@ module {
           };
           case (#foreignKey or #index) {
             switch (Map.get(groupIndices, Text.compare, idx.name)) {
-              case (?subMap) {
-                switch (Map.get(subMap, Text.compare, key)) {
-                  case (?list) {
-                    let filtered = Array.filter<Text>(list, func(elem : Text) : Bool { elem != id });
-                    if (filtered.size() == 0) {
-                      Map.remove(subMap, Text.compare, key);
-                    } else {
-                      Map.add(subMap, Text.compare, key, filtered);
-                    };
-                  };
-                  case (null) {};
-                };
-              };
+              case (?subMap) { removeFromGroup(subMap, key, id) };
               case (null) {};
             };
           };

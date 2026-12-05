@@ -1,7 +1,5 @@
 import Map "mo:core/Map";
 import Text "mo:core/Text";
-import Int "mo:core/Int";
-import Nat "mo:core/Nat";
 import Time "mo:core/Time";
 
 module {
@@ -11,77 +9,135 @@ module {
     expiresAt : ?Int;
   };
 
+  type Node<V> = {
+    key : Text;
+    var value : V;
+    var expiresAt : ?Int;
+    var prev : ?Node<V>;
+    var next : ?Node<V>;
+  };
+
   public class LruCache<V>(capacityLimit : Nat) {
-    private let map = Map.empty<Text, CacheEntry<V>>();
+    private let map = Map.empty<Text, Node<V>>();
     private let capacity : Nat = if (capacityLimit == 0) 1 else capacityLimit;
+    private var head : ?Node<V> = null;
+    private var tail : ?Node<V> = null;
 
     public func size() : Nat {
       Map.size(map);
     };
 
-    public func get(key : Text) : ?V {
-      let now = Time.now();
-      switch (Map.get(map, Text.compare, key)) {
-        case (null) null;
-        case (?entry) {
-          switch (entry.expiresAt) {
-            case (?exp) {
-              if (now >= exp) {
-                Map.remove(map, Text.compare, key);
-                null;
-              } else {
-                Map.add(map, Text.compare, key, { entry with lastAccessed = now });
-                ?entry.value;
-              };
-            };
-            case (null) {
-              Map.add(map, Text.compare, key, { entry with lastAccessed = now });
-              ?entry.value;
-            };
-          };
+    private func linkHead(node : Node<V>) : () {
+      node.prev := null;
+      node.next := head;
+      switch (head) {
+        case (?h) { h.prev := ?node };
+        case (null) {};
+      };
+      head := ?node;
+      switch (tail) {
+        case (null) { tail := ?node };
+        case (?_) {};
+      };
+    };
+
+    private func unlink(node : Node<V>) : () {
+      switch (node.prev) {
+        case (?p) { p.next := node.next };
+        case (null) { head := node.next };
+      };
+      switch (node.next) {
+        case (?n) { n.prev := node.prev };
+        case (null) { tail := node.prev };
+      };
+      node.prev := null;
+      node.next := null;
+    };
+
+    private func moveToHead(node : Node<V>) : () {
+      switch (head) {
+        case (?h) {
+          if (h.key == node.key) { return () };
+        };
+        case (null) {};
+      };
+      unlink(node);
+      linkHead(node);
+    };
+
+    private func evictTail() : () {
+      switch (tail) {
+        case (null) {};
+        case (?t) {
+          unlink(t);
+          Map.remove(map, Text.compare, t.key);
         };
       };
     };
 
-    private func evictOldest() : () {
-      var oldestKey : ?Text = null;
-      var oldestTime : Int = Time.now() + 1_000_000_000;
-      for ((k, entry) in Map.entries(map)) {
-        if (entry.lastAccessed < oldestTime) {
-          oldestTime := entry.lastAccessed;
-          oldestKey := ?k;
+    public func get(key : Text) : ?V {
+      switch (Map.get(map, Text.compare, key)) {
+        case (null) { null };
+        case (?node) {
+          switch (node.expiresAt) {
+            case (?exp) {
+              if (Time.now() >= exp) {
+                unlink(node);
+                Map.remove(map, Text.compare, key);
+                return null;
+              };
+            };
+            case (null) {};
+          };
+          moveToHead(node);
+          ?node.value;
         };
-      };
-      switch (oldestKey) {
-        case (null) ();
-        case (?k) { Map.remove(map, Text.compare, k); };
       };
     };
 
     public func set(key : Text, value : V, ttlNanos : ?Int) : () {
       let now = Time.now();
       let expiresAt = switch (ttlNanos) {
-        case (null) null;
-        case (?ttl) ?(now + ttl);
+        case (null) { null };
+        case (?ttl) { ?(now + ttl) };
       };
-      let isNew = switch (Map.get(map, Text.compare, key)) {
-        case (null) true;
-        case (?_) false;
+      switch (Map.get(map, Text.compare, key)) {
+        case (?node) {
+          node.value := value;
+          node.expiresAt := expiresAt;
+          moveToHead(node);
+        };
+        case (null) {
+          if (Map.size(map) >= capacity) {
+            evictTail();
+          };
+          let node : Node<V> = {
+            key;
+            var value = value;
+            var expiresAt = expiresAt;
+            var prev = null;
+            var next = null;
+          };
+          Map.add(map, Text.compare, key, node);
+          linkHead(node);
+        };
       };
-      if (Map.size(map) >= capacity and isNew) {
-        evictOldest();
-      };
-      Map.add(map, Text.compare, key, { value; lastAccessed = now; expiresAt });
     };
 
     public func delete(key : Text) : () {
-      Map.remove(map, Text.compare, key);
+      switch (Map.get(map, Text.compare, key)) {
+        case (null) {};
+        case (?node) {
+          unlink(node);
+          Map.remove(map, Text.compare, key);
+        };
+      };
     };
 
     public func clear() : () {
-      for ((k, _) in Map.entries(map)) {
-        Map.remove(map, Text.compare, k);
-      };
+      Map.clear(map);
+      head := null;
+      tail := null;
     };
   };
 };

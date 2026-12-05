@@ -1,5 +1,6 @@
 import Map "mo:core/Map";
 import Result "mo:core/Result";
+import Set "mo:core/Set";
 import Text "mo:core/Text";
 
 module {
@@ -28,7 +29,7 @@ module {
   public type TableState<T> = {
     store : Map.Map<Text, T>;
     uniqueIndices : Map.Map<Text, Map.Map<Text, Text>>;
-    groupIndices : Map.Map<Text, Map.Map<Text, [Text]>>;
+    groupIndices : Map.Map<Text, Map.Map<Text, Set.Set<Text>>>;
   };
 
   public type Page<T> = {

@@ -1,5 +1,6 @@
 import Map "mo:core/Map";
 import Result "mo:core/Result";
+import Set "mo:core/Set";
 import Types "./types";
 import Table "./table";
 import Query "./query";
@@ -19,7 +20,7 @@ module {
     {
       store = Map.empty<Text, T>();
       uniqueIndices = Map.empty<Text, Map.Map<Text, Text>>();
-      groupIndices = Map.empty<Text, Map.Map<Text, [Text]>>();
+      groupIndices = Map.empty<Text, Map.Map<Text, Set.Set<Text>>>();
     };
   };
 
