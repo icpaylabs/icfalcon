@@ -6,6 +6,7 @@ import TransactionTest "pkg/Transaction.test";
 import TransferTest "pkg/Transfer.test";
 import UniverseTest "pkg/Universe.test";
 import OrmTest "pkg/Orm.test";
+import UploadTest "pkg/Upload.test";
 import WalletTest "services/WalletService.test";
 
 actor TestRunner {
@@ -26,6 +27,7 @@ actor TestRunner {
     runSync("LedgerTruth.test", LedgerTruthTest.run);
     runSync("Universe.test", UniverseTest.run);
     runSync("Orm.test", OrmTest.run);
+    runSync("Upload.test", UploadTest.run);
 
     let walletSuite = await WalletTest.Suite();
     switch (await walletSuite.run()) {
