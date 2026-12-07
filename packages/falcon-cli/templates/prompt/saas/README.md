@@ -11,7 +11,7 @@ Every prompt explicitly specifies:
 
 ---
 
-## Catalog of 10 SaaS Product Prompts
+## Catalog of 11 SaaS Product Prompts
 
 | # | Product Name | Template File | Domain & Capabilities | Required Hub Packages |
 |---|---|---|---|---|
@@ -25,6 +25,7 @@ Every prompt explicitly specifies:
 | 8 | **FalconKey** | [`api-key-manager.md`](api-key-manager.md) | Developer API Gateway, Secret Key Provisioning & Quota Manager | `api-key`, `rate-limit`, `rbac`, `caller`, `nanoid`, `validate-text`, `time`, `errors` |
 | 9 | **FalconEscrow** | [`token-escrow-p2p.md`](token-escrow-p2p.md) | Web3 P2P Escrow, Milestone Release & Dispute Marketplace | `escrow`, `wallet`, `transfer`, `subaccount`, `icrc1`, `rbac`, `nanoid`, `time`, `errors` |
 | 10 | **FalconPass** | [`event-ticketing.md`](event-ticketing.md) | On-Chain Event Ticketing & Gate Pass QR Scanner SaaS | `nanoid`, `wallet`, `transfer`, `icrc1`, `lock`, `validate-text`, `time`, `errors` |
+| 11 | **FalconBlog** | [`blog-website.md`](blog-website.md) | 10/10 SEO & AI-Ready (`llms.txt` + Copy-as-Markdown) Blog Platform | `orm`, `rbac`, `upload`, `blob`, `asset`, `slug`, `sanitize`, `pagination`, `lru-cache`, `time`, `errors` |
 
 ---
 
