@@ -32,6 +32,7 @@
   "files": [
     "bin",
     "ops",
+    "packages/create-icfalcon",
     "README.md",
     "CHANGELOG.md",
     "AGENTS.md"

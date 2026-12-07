@@ -2,7 +2,7 @@
 
 ## falcon CLI (preferred)
 
-All ops run through `falcon` — see [`../../../../ops/docs/commands.md`](../../../../ops/docs/commands.md).
+All ops run through `falcon` — see [`../../../../docs/guides/commands.md`](../../../../docs/guides/commands.md).
 
 ## backend/scripts/
 
@@ -24,10 +24,10 @@ falcon b:test --local
 |---|---|
 | `ops/falcon` | Global CLI entry |
 | `ops/install.sh` | Link `falcon` to `~/.local/bin` |
-| `ops/make-feature.sh` | `falcon m:f <Name>` scaffold |
-| `ops/pkg-*.sh` | Hub package install/list/push |
-| `ops/scripts/setup-init.sh` | `falcon s:init` |
-| `ops/scripts/canister-call.sh` | `falcon c:call` |
+| `ops/scripts/scaffold/make-feature.sh` | `falcon m:f <Name>` scaffold |
+| `ops/scripts/pkg/pkg-*.sh` | Hub package install/list/push |
+| `ops/scripts/setup/setup-init.sh` | `falcon s:init` |
+| `ops/scripts/canister/canister-call.sh` | `falcon c:call` |
 
 ## Templates
 

@@ -26,8 +26,8 @@ falcon s:init
 
 Runs:
 
-- `ops/scripts/setup-init.sh` — backend deps (mops), frontend setup, then `npm run dev`
-- `ops/scripts/setup-frontend.sh` — `npm install`, shadcn `--all`, `npm run build`
+- `ops/scripts/setup/setup-init.sh` — backend deps (mops), frontend setup, then `npm run dev`
+- `ops/scripts/setup/setup-frontend.sh` — `npm install`, shadcn `--all`, `npm run build`
 
 ---
 

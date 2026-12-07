@@ -9,77 +9,77 @@ commands:
   # ── setup ──────────────────────────────────────────
   setup:init:
     confirm: false
-    script: ops/scripts/setup-init.sh
+    script: ops/scripts/setup/setup-init.sh
 
   setup:update:
     confirm: false
-    script: ops/scripts/framework-update.sh
+    script: ops/scripts/setup/framework-update.sh
 
   update:
     confirm: false
-    script: ops/scripts/framework-update.sh
+    script: ops/scripts/setup/framework-update.sh
 
   replica:start:
     confirm: false
-    script: ops/scripts/replica-start.sh
+    script: ops/scripts/canister/replica-start.sh
 
   replica:stop:
     confirm: false
-    script: ops/scripts/replica-stop.sh
+    script: ops/scripts/canister/replica-stop.sh
 
   # ── backend ────────────────────────────────────────
   backend:test:
     confirm: false
-    script: ops/scripts/backend-test.sh
+    script: ops/scripts/backend/backend-test.sh
 
   backend:build:
     confirm: false
-    script: ops/scripts/backend-build.sh
+    script: ops/scripts/backend/backend-build.sh
 
   backend:deploy:
     confirm: true
-    script: ops/scripts/canister-deploy.sh
+    script: ops/scripts/canister/canister-deploy.sh
 
   backend:hash:
     confirm: false
-    script: ops/scripts/canister-manage.sh info
+    script: ops/scripts/canister/canister-manage.sh info
 
   backend:logs:
     confirm: false
-    script: ops/scripts/canister-manage.sh logs
+    script: ops/scripts/canister/canister-manage.sh logs
 
   # ── production ship ────────────────────────────────
   prod:ship:
     confirm: true
     steps:
-      - ops/scripts/canister-deploy.sh
+      - ops/scripts/canister/canister-deploy.sh
       - npm run build --prefix frontend
 
   prod:check:
     confirm: false
     steps:
-      - bash ops/scripts/validate-skills.sh
-      - bash ops/scripts/code/motoko/validate-code.sh
-      - ops/scripts/backend-build.sh
+      - bash ops/scripts/audit/validate-skills.sh
+      - bash ops/scripts/audit/motoko/validate-code.sh
+      - ops/scripts/backend/backend-build.sh
       - npm run build --prefix frontend
 
   skills:validate:
     confirm: false
-    script: ops/scripts/validate-skills.sh
+    script: ops/scripts/audit/validate-skills.sh
 
   # ── audit ──────────────────────────────────────────
   audit:motoko:
     confirm: false
-    script: ops/scripts/code/motoko/validate-code.sh
+    script: ops/scripts/audit/motoko/validate-code.sh
 
   # ── canister ───────────────────────────────────────
   canister:status:
     confirm: false
-    script: ops/scripts/canister-manage.sh status
+    script: ops/scripts/canister/canister-manage.sh status
 
   canister:ping:
     confirm: false
-    script: ops/scripts/canister-manage.sh ping
+    script: ops/scripts/canister/canister-manage.sh ping
 
   canister:list:
     confirm: false
@@ -88,7 +88,7 @@ commands:
 
   canister:id:
     confirm: false
-    script: ops/scripts/canister-manage.sh id
+    script: ops/scripts/canister/canister-manage.sh id
 
   canister:info:
     confirm: false
@@ -97,7 +97,7 @@ commands:
 
   canister:call:
     confirm: false
-    script: ops/scripts/canister-call.sh
+    script: ops/scripts/canister/canister-call.sh
 
   canister:logs:
     confirm: false
@@ -118,148 +118,148 @@ commands:
 
   canister:snapshot:load:
     confirm: true
-    script: ops/scripts/canister-snapshot-load.sh
+    script: ops/scripts/canister/canister-snapshot-load.sh
 
   canister:create:
     confirm: false
-    script: ops/scripts/canister-manage.sh create
+    script: ops/scripts/canister/canister-manage.sh create
 
   canister:start:
     confirm: false
-    script: ops/scripts/canister-manage.sh start
+    script: ops/scripts/canister/canister-manage.sh start
 
   canister:stop:
     confirm: false
-    script: ops/scripts/canister-manage.sh stop
+    script: ops/scripts/canister/canister-manage.sh stop
 
   canister:delete:
     confirm: true
-    script: ops/scripts/canister-manage.sh delete
+    script: ops/scripts/canister/canister-manage.sh delete
 
   canister:install:
     confirm: true
-    script: ops/scripts/canister-manage.sh install
+    script: ops/scripts/canister/canister-manage.sh install
 
   canister:uninstall:
     confirm: true
-    script: ops/scripts/canister-manage.sh uninstall
+    script: ops/scripts/canister/canister-manage.sh uninstall
 
   canister:metadata:
     confirm: false
-    script: ops/scripts/canister-manage.sh metadata
+    script: ops/scripts/canister/canister-manage.sh metadata
 
   canister:settings:
     confirm: false
-    script: ops/scripts/canister-manage.sh settings
+    script: ops/scripts/canister/canister-manage.sh settings
 
   canister:sync:
     confirm: false
-    script: ops/scripts/canister-manage.sh sync
+    script: ops/scripts/canister/canister-manage.sh sync
 
   # ── identity ─────────────────────────────────────────
   identity:whoami:
     confirm: false
-    script: ops/scripts/identity-op.sh whoami
+    script: ops/scripts/finance/identity-op.sh whoami
 
   identity:principal:
     confirm: false
-    script: ops/scripts/identity-op.sh principal
+    script: ops/scripts/finance/identity-op.sh principal
 
   identity:address:
     confirm: false
-    script: ops/scripts/identity-op.sh address
+    script: ops/scripts/finance/identity-op.sh address
 
   identity:list:
     confirm: false
-    script: ops/scripts/identity-op.sh list
+    script: ops/scripts/finance/identity-op.sh list
 
   identity:use:
     confirm: false
-    script: ops/scripts/identity-op.sh use
+    script: ops/scripts/finance/identity-op.sh use
 
   identity:new:
     confirm: false
-    script: ops/scripts/identity-op.sh new
+    script: ops/scripts/finance/identity-op.sh new
 
   identity:export:
     confirm: false
-    script: ops/scripts/identity-op.sh export
+    script: ops/scripts/finance/identity-op.sh export
 
   identity:import:
     confirm: false
-    script: ops/scripts/identity-op.sh import
+    script: ops/scripts/finance/identity-op.sh import
 
   identity:delete:
     confirm: false
-    script: ops/scripts/identity-op.sh delete
+    script: ops/scripts/finance/identity-op.sh delete
 
   # ── token ────────────────────────────────────────────
   token:balance:
     confirm: false
-    script: ops/scripts/token-op.sh balance
+    script: ops/scripts/finance/token-op.sh balance
 
   token:transfer:
     confirm: true
-    script: ops/scripts/token-op.sh transfer
+    script: ops/scripts/finance/token-op.sh transfer
 
   token:approve:
     confirm: true
-    script: ops/scripts/token-op.sh approve
+    script: ops/scripts/finance/token-op.sh approve
 
   token:allowance:
     confirm: false
-    script: ops/scripts/token-op.sh allowance
+    script: ops/scripts/finance/token-op.sh allowance
 
   # ── cycles ─────────────────────────────────────────
   cycles:balance:
     confirm: false
-    script: ops/scripts/cycles-op.sh balance
+    script: ops/scripts/finance/cycles-op.sh balance
 
   cycles:mint:
     confirm: true
-    script: ops/scripts/cycles-op.sh mint
+    script: ops/scripts/finance/cycles-op.sh mint
 
   cycles:transfer:
     confirm: true
-    script: ops/scripts/cycles-op.sh transfer
+    script: ops/scripts/finance/cycles-op.sh transfer
 
   cycles:topup:
     confirm: true
-    script: ops/scripts/cycles-op.sh topup
+    script: ops/scripts/finance/cycles-op.sh topup
 
   cycles:address:
     confirm: false
-    script: ops/scripts/identity-op.sh address
+    script: ops/scripts/finance/identity-op.sh address
 
   cycles:fund:
     confirm: false
-    script: ops/scripts/cycles-fund.sh
+    script: ops/scripts/finance/cycles-fund.sh
 
   # ── network ──────────────────────────────────────────
   network:list:
     confirm: false
-    script: ops/scripts/network-op.sh list
+    script: ops/scripts/canister/network-op.sh list
 
   network:ping:
     confirm: false
-    script: ops/scripts/network-op.sh ping
+    script: ops/scripts/canister/network-op.sh ping
 
   network:status:
     confirm: false
-    script: ops/scripts/network-op.sh status
+    script: ops/scripts/canister/network-op.sh status
 
   # ── project & environment ────────────────────────────
   project:show:
     confirm: false
-    script: ops/scripts/project-op.sh show
+    script: ops/scripts/canister/project-op.sh show
 
   env:list:
     confirm: false
-    script: ops/scripts/project-op.sh env
+    script: ops/scripts/canister/project-op.sh env
 
   completions:
     confirm: false
-    script: ops/scripts/project-op.sh completions
+    script: ops/scripts/canister/project-op.sh completions
 
   # ── users ──────────────────────────────────────────
   users:count:
@@ -286,28 +286,28 @@ commands:
   # ── scaffold (Laravel-style) ───────────────────────
   make:feature:
     confirm: false
-    script: ops/make-feature.sh
+    script: ops/scripts/scaffold/make-feature.sh
 
   make:canister:
     confirm: false
-    script: ops/make-canister.sh
+    script: ops/scripts/scaffold/make-canister.sh
 
   # ── packages (go get style) ────────────────────────
   pkg:add:
     confirm: false
-    script: ops/pkg-add.sh
+    script: ops/scripts/pkg/pkg-add.sh
 
   pkg:list:
     confirm: false
-    script: ops/pkg-list.sh
+    script: ops/scripts/pkg/pkg-list.sh
 
   pkg:installed:
     confirm: false
-    script: ops/pkg-installed.sh
+    script: ops/scripts/pkg/pkg-installed.sh
 
   pkg:push:
     confirm: false
-    script: ops/pkg-push.sh
+    script: ops/scripts/pkg/pkg-push.sh
 
 aliases:
   # setup

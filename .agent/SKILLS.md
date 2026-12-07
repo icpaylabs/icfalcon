@@ -37,7 +37,7 @@ Every skill under `.agent/skills/<category>/<skillName>/SKILL.md` must have:
 **Validate before merge:**
 
 ```bash
-falcon sk:validate    # or: bash ops/scripts/validate-skills.sh
+falcon sk:validate    # or: bash ops/scripts/audit/validate-skills.sh
 ```
 
 Also runs as the first step of `falcon p:check`.
@@ -159,7 +159,7 @@ Backend detail skills: [`backend/.agent/SKILLS.md`](../backend/.agent/SKILLS.md)
 | Custom domains & SSL | [`domainStandard/SKILL.md`](skills/domainStandard/SKILL.md) |
 | Release | [`guideStandard/releaseStandard/SKILL.md`](skills/guideStandard/releaseStandard/SKILL.md) |
 | Deploy reference | [`motokoStandard/deployGuideStandard/SKILL.md`](skills/motokoStandard/deployGuideStandard/SKILL.md) |
-| Falcon CLI | [`ops/docs/commands.md`](../ops/docs/commands.md) |
+| Falcon CLI | [`docs/guides/commands.md`](../docs/guides/commands.md) |
 
 ---
 

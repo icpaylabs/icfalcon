@@ -34,7 +34,7 @@ const isCreateCommand =
 
 if (isCreateCommand) {
   // Pass to scaffolder
-  const scaffolderPath = path.join(__dirname, "..", "ops", "create-icfalcon", "bin", "create-icfalcon.js")
+  const scaffolderPath = path.join(__dirname, "..", "packages", "create-icfalcon", "bin", "create-icfalcon.js")
   if (fs.existsSync(scaffolderPath)) {
     const scaffoldArgs = args[0] === "new" || args[0] === "create" ? args.slice(1) : args
     const child = spawn(process.execPath, [scaffolderPath, ...scaffoldArgs], { stdio: "inherit" })

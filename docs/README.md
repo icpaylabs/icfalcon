@@ -9,4 +9,4 @@
 | [packages](packages/README.md) | icp-hub packages |
 | [agents](agents/README.md) | AI skills for contributors |
 
-Commands reference: [ops/docs/commands.md](../ops/docs/commands.md)
+Commands reference: [docs/guides/commands.md](../docs/guides/commands.md)

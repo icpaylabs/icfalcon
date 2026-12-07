@@ -126,4 +126,4 @@ falcon b:deploy
 | Production deploy | [`guideStandard/productionDeployStandard/SKILL.md`](../guideStandard/productionDeployStandard/SKILL.md) |
 | Local deploy | [`guideStandard/localDeployStandard/SKILL.md`](../guideStandard/localDeployStandard/SKILL.md) |
 | Deploy reference | [`motokoStandard/deployGuideStandard/SKILL.md`](../motokoStandard/deployGuideStandard/SKILL.md) |
-| CLI commands | [`ops/docs/commands.md`](../../../ops/docs/commands.md) |
+| CLI commands | [`docs/guides/commands.md`](../../../docs/guides/commands.md) |

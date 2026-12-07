@@ -184,19 +184,19 @@ Reference implementation (Phase 3): [docs/phase/3/PLAN.md](docs/phase/3/PLAN.md)
 
 ## Docs
 
-Read [`ops/docs/`](ops/docs/README.md) for full project and architecture documentation.
+Read [`docs/guides/`](docs/guides/README.md) for full project and architecture documentation.
 
 | Document | Contents |
 |---|---|
-| [ops/docs/README.md](ops/docs/README.md) | Documentation index & framework overview |
-| [ops/docs/commands.md](ops/docs/commands.md) | Full `falcon` CLI reference & aliases |
-| [ops/docs/architecture.md](ops/docs/architecture.md) | 4-tier Motoko architecture & persistent memory |
-| [ops/docs/motoko.md](ops/docs/motoko.md) | Motoko 1.6.0 language powers, EOP memory model, and FalconORM guide |
-| [ops/docs/universe.md](ops/docs/universe.md) | Falcon Universe multi-canister event mesh ("Kafka for Motoko") |
-| [ops/docs/audit.md](ops/docs/audit.md) | Motoko code validator & linter (`falcon audit code:motoko`) |
-| [ops/docs/packages.md](ops/docs/packages.md) | `icp-hub` packages (`falcon add pkg`), registry list |
-| [ops/docs/finance.md](ops/docs/finance.md) | Money layer: ICPay, subaccounts, ICRC-1/2, custodial wallets |
-| [ops/docs/frontend.md](ops/docs/frontend.md) | Next.js frontend with `@icp-sdk/core` & `@icp-sdk/auth` |
+| [docs/guides/README.md](docs/guides/README.md) | Documentation index & framework overview |
+| [docs/guides/commands.md](docs/guides/commands.md) | Full `falcon` CLI reference & aliases |
+| [docs/guides/architecture.md](docs/guides/architecture.md) | 4-tier Motoko architecture & persistent memory |
+| [docs/guides/motoko.md](docs/guides/motoko.md) | Motoko 1.6.0 language powers, EOP memory model, and FalconORM guide |
+| [docs/guides/universe.md](docs/guides/universe.md) | Falcon Universe multi-canister event mesh ("Kafka for Motoko") |
+| [docs/guides/audit.md](docs/guides/audit.md) | Motoko code validator & linter (`falcon audit code:motoko`) |
+| [docs/guides/packages.md](docs/guides/packages.md) | `icp-hub` packages (`falcon add pkg`), registry list |
+| [docs/guides/finance.md](docs/guides/finance.md) | Money layer: ICPay, subaccounts, ICRC-1/2, custodial wallets |
+| [docs/guides/frontend.md](docs/guides/frontend.md) | Next.js frontend with `@icp-sdk/core` & `@icp-sdk/auth` |
 | [ops/README.md](ops/README.md) | Ops folder structure & tooling |
 | [ops/templates/feature/](ops/templates/feature/) | `falcon m:f` scaffold templates |
 | [ops/templates/prompt/saas/](ops/templates/prompt/saas/README.md) | 10 ready-made full-stack SaaS product prompts |

@@ -35,4 +35,4 @@ Mainnet: `falcon b:test` → `falcon p:check` → `falcon b:deploy` → `falcon 
 
 - [`../../integrationStandard/SKILL.md`](../../integrationStandard/SKILL.md) — feature ship checklist
 - [`../../migrationStandard/SKILL.md`](../../migrationStandard/SKILL.md) — upgrade migrations
-- [`../../../../ops/docs/commands.md`](../../../../ops/docs/commands.md) — full `falcon` reference
+- [`../../../../docs/guides/commands.md`](../../../../docs/guides/commands.md) — full `falcon` reference

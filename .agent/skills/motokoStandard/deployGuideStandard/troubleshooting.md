@@ -28,5 +28,5 @@ falcon b:deploy --local
 
 ## More help
 
-- [`../../../../ops/docs/commands.md`](../../../../ops/docs/commands.md)
+- [`../../../../docs/guides/commands.md`](../../../../docs/guides/commands.md)
 - [`../writingMotokoStandard/SKILL.md`](../writingMotokoStandard/SKILL.md)

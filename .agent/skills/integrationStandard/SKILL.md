@@ -535,5 +535,5 @@ Compile smoke: `testing/pkg/Smoke.test.mo` (manual — exercises every pkg modul
 |---|---|
 | Project map | [`AGENTS.md`](../../../AGENTS.md) |
 | Skill index | [`../SKILLS.md`](../SKILLS.md) |
-| Deploy / rollback | [`ops/docs/commands.md`](../../../ops/docs/commands.md) |
+| Deploy / rollback | [`docs/guides/commands.md`](../../../docs/guides/commands.md) |
 | Roadmap / phase order | [`ops/README.md`](../../../ops/README.md) |

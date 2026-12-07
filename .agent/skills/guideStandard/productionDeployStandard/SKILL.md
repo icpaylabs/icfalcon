@@ -132,4 +132,4 @@ falcon b:test → falcon b:hash → falcon p:check → falcon b:deploy → falco
 | Release checklist | [`releaseStandard/SKILL.md`](../releaseStandard/SKILL.md) |
 | Deploy reference | [`motokoStandard/deployGuideStandard/SKILL.md`](../../motokoStandard/deployGuideStandard/SKILL.md) |
 | Migrations | [`migration/SKILL.md`](../../migrationStandard/SKILL.md) |
-| Commands | [`ops/docs/commands.md`](../../../../ops/docs/commands.md) |
+| Commands | [`docs/guides/commands.md`](../../../../docs/guides/commands.md) |

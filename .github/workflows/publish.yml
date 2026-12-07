@@ -53,7 +53,7 @@ jobs:
           fi
 
           # 2. Publish create-icfalcon
-          cd ops/create-icfalcon
+          cd packages/create-icfalcon
           LOCAL_CREATE_VER=$(node -p "require('./package.json').version")
           NPM_CREATE_VER=$(npm view create-icfalcon version 2>/dev/null || echo "none")
 

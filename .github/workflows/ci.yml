@@ -24,10 +24,10 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
       - name: Validate AI Skills Architecture
-        run: bash ops/scripts/validate-skills.sh
+        run: bash ops/scripts/audit/validate-skills.sh
 
       - name: Lint Motoko Code Style & Layering
-        run: bash ops/scripts/code/motoko/validate-code.sh
+        run: bash ops/scripts/audit/motoko/validate-code.sh
 
   frontend-build:
     name: Frontend Build & Static Export

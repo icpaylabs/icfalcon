@@ -39,4 +39,4 @@ falcon list
 | `p:check` | Backend + frontend build |
 | `add pkg x` | Install hub package |
 
-Full list: [ops/docs/commands.md](../../ops/docs/commands.md)
+Full list: [docs/guides/commands.md](../guides/commands.md)

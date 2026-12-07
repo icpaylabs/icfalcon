@@ -45,8 +45,8 @@ else
   DIM=''
   NC=''
 fi
-BANNER_FILE="$CLI_ROOT/ops/cmd/prefixAscii.txt"
-[[ -f "$BANNER_FILE" ]] || BANNER_FILE="$ROOT/ops/cmd/prefixAscii.txt"
+BANNER_FILE="$CLI_ROOT/ops/assets/prefixAscii.txt"
+[[ -f "$BANNER_FILE" ]] || BANNER_FILE="$ROOT/ops/assets/prefixAscii.txt"
 
 print_banner() {
   [[ -f "$BANNER_FILE" ]] || return 0
@@ -267,7 +267,7 @@ run_command() {
   local script
   script="$(yaml_command_field "$resolved" script || true)"
   if [[ "$resolved" == "setup:update" && -z "$script" ]]; then
-    script="ops/scripts/framework-update.sh"
+    script="ops/scripts/setup/framework-update.sh"
   fi
 
   local network_label="mainnet"
@@ -398,8 +398,8 @@ main() {
         export FALCON_BACKEND_DIR="$BACKEND_DIR"
         print_banner
         step "pkg:add"
-        local script="$ROOT/ops/pkg-add.sh"
-        [[ -f "$script" ]] || script="$CLI_ROOT/ops/pkg-add.sh"
+        local script="$ROOT/ops/scripts/pkg/pkg-add.sh"
+        [[ -f "$script" ]] || script="$CLI_ROOT/ops/scripts/pkg/pkg-add.sh"
         bash "$script" "${filtered_args[1]:?usage: falcon add pkg <name>}"
         exit 0
       fi
@@ -411,7 +411,7 @@ main() {
       local pkg_name="${command#package:}"
       print_banner
       step "pkg:add $pkg_name"
-      bash "$ROOT/ops/pkg-add.sh" "$pkg_name"
+      bash "$ROOT/ops/scripts/pkg/pkg-add.sh" "$pkg_name"
       exit 0
       ;;
     audit)

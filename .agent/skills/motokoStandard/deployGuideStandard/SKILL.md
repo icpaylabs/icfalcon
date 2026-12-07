@@ -54,7 +54,7 @@ falcon b:deploy            # TTY confirm required
 falcon p:ship              # deploy + frontend build
 ```
 
-Full command list: [`ops/docs/commands.md`](../../../../ops/docs/commands.md)
+Full command list: [`docs/guides/commands.md`](../../../../docs/guides/commands.md)
 
 ## Related skills
 

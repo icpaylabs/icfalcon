@@ -13,7 +13,7 @@
   <a href="https://icpay.cloud/icfalcon">Website</a> ·
   <a href="docs/gettingStarted/README.md">Getting started</a> ·
   <a href="docs/README.md">Documentation</a> ·
-  <a href="ops/docs/commands.md">CLI reference</a> ·
+  <a href="docs/guides/commands.md">CLI reference</a> ·
   <a href="AGENTS.md">Agent guide</a> ·
   <a href="https://github.com/prasangapokharel/icp-hub">icp-hub</a>
 </p>
@@ -140,7 +140,7 @@ Use `--local` for the local replica. Omit for mainnet (deploy commands ask for c
 | `falcon f:dev` | Next.js dev server |
 | `falcon f:build` | Static export build |
 
-Full reference: [ops/docs/commands.md](ops/docs/commands.md)
+Full reference: [docs/guides/commands.md](docs/guides/commands.md)
 
 ---
 
@@ -216,7 +216,7 @@ IcFalcon/
 | Hub packages | [docs/packages/README.md](docs/packages/README.md) |
 | AI agents | [docs/agents/README.md](docs/agents/README.md) · [AGENTS.md](AGENTS.md) |
 | Skill router | [.agent/SKILLS.md](.agent/SKILLS.md) |
-| Command reference | [ops/docs/commands.md](ops/docs/commands.md) |
+| Command reference | [docs/guides/commands.md](docs/guides/commands.md) |
 
 ---
 
