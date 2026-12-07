@@ -161,10 +161,10 @@ runWithSpinner("Preparing project", () => {
 
 try {
   runWithSpinner("Installing falcon CLI", () => {
-    runQuiet("bash ops/install.sh", target)
+    runQuiet("bash packages/falcon-cli/install.sh", target)
   })
 } catch {
-  fail("./ops/install.sh failed")
+  fail("./packages/falcon-cli/install.sh failed")
 }
 
 const env = {
@@ -177,7 +177,7 @@ const env = {
 process.stdout.write("\n")
 
 try {
-  run("bash ops/scripts/setup/setup-init.sh", target, env)
+  run("bash packages/falcon-cli/scripts/setup/setup-init.sh", target, env)
 } catch {
   fail(`setup failed — cd ${projectName} and run: falcon s:init`)
 }

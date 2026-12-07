@@ -11,10 +11,10 @@ Bootstrap a fresh clone for local development.
 ## Install
 
 ```bash
-./ops/install.sh
+./packages/falcon-cli/install.sh
 ```
 
-Installs the global `falcon` CLI from `ops/falcon` using `falcon.yaml`.
+Installs the global `falcon` CLI from `packages/falcon-cli/falcon` using `falcon.yaml`.
 
 ---
 
@@ -26,8 +26,8 @@ falcon s:init
 
 Runs:
 
-- `ops/scripts/setup/setup-init.sh` — backend deps (mops), frontend setup, then `npm run dev`
-- `ops/scripts/setup/setup-frontend.sh` — `npm install`, shadcn `--all`, `npm run build`
+- `packages/falcon-cli/scripts/setup/setup-init.sh` — backend deps (mops), frontend setup, then `npm run dev`
+- `packages/falcon-cli/scripts/setup/setup-frontend.sh` — `npm install`, shadcn `--all`, `npm run build`
 
 ---
 

@@ -7,7 +7,7 @@ description: >-
 
 # IcFalcon — Deploy Guide
 
-Use the global `falcon` CLI (`ops/falcon` + `falcon.yaml`). Canister name: **`app`**.
+Use the global `falcon` CLI (`packages/falcon-cli/falcon` + `falcon.yaml`). Canister name: **`app`**.
 
 ## Workflow skills (start here)
 
@@ -21,7 +21,7 @@ Use the global `falcon` CLI (`ops/falcon` + `falcon.yaml`). Canister name: **`ap
 ## Quick start (local)
 
 ```bash
-./ops/install.sh
+./packages/falcon-cli/install.sh
 falcon s:init
 falcon r:start --local
 falcon b:test --local

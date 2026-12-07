@@ -4,7 +4,7 @@ Everything runs via the global CLI: `falcon <command> [--local] [args]`
 
 - **Mainnet by default**: Commands deploy and query mainnet without flags.
 - **Local replica**: Append `--local` for local development replica.
-- **Install once**: `./ops/install.sh` (symlinks `falcon` to `~/.local/bin/falcon`).
+- **Install once**: `./packages/falcon-cli/install.sh` (symlinks `falcon` to `~/.local/bin/falcon`).
 
 ---
 
@@ -248,6 +248,6 @@ aliases:
   m:t: my:task
 ```
 
-For scripts accepting arguments, use `script: ops/scripts/my-script.sh`.
-Template available at [ops/templates/command.example.sh](../templates/command.example.sh).
+For scripts accepting arguments, use `script: packages/falcon-cli/scripts/my-script.sh`.
+Template available at [packages/falcon-cli/templates/command.example.sh](../templates/command.example.sh).
 

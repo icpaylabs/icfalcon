@@ -38,7 +38,7 @@ falcon <command> --local [args...]    # Targets Local Replica
 
 Installation (once per machine):
 ```bash
-./ops/install.sh                      # Symlinks CLI to ~/.local/bin/falcon
+./packages/falcon-cli/install.sh                      # Symlinks CLI to ~/.local/bin/falcon
 ```
 
 ---

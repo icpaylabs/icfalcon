@@ -297,7 +297,7 @@ Runs generic feature templates. Phase 3 **replaces** generated stubs with wallet
 
 ### Option B — wallet template pack (recommended exit)
 
-Add `ops/templates/wallet/` with pre-wired:
+Add `packages/falcon-cli/templates/wallet/` with pre-wired:
 
 - `WalletService.mo`, `TransferService.mo`, `TransactionService.mo`
 - `WalletStorage.mo`, `TransactionStorage.mo`

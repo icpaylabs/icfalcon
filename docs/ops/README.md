@@ -25,7 +25,7 @@ One CLI for the full lifecycle — no root `package.json`, no per-repo npm scrip
 ## Guide
 
 ```bash
-./ops/install.sh
+./packages/falcon-cli/install.sh
 falcon help
 falcon list
 ```

@@ -5,7 +5,7 @@ Internet Computer app framework: Motoko backend, Next.js frontend, `falcon` ops 
 ## Quick start
 
 ```bash
-./ops/install.sh
+./packages/falcon-cli/install.sh
 falcon s:init
 ```
 
@@ -197,9 +197,9 @@ Read [`docs/guides/`](docs/guides/README.md) for full project and architecture d
 | [docs/guides/packages.md](docs/guides/packages.md) | `icp-hub` packages (`falcon add pkg`), registry list |
 | [docs/guides/finance.md](docs/guides/finance.md) | Money layer: ICPay, subaccounts, ICRC-1/2, custodial wallets |
 | [docs/guides/frontend.md](docs/guides/frontend.md) | Next.js frontend with `@icp-sdk/core` & `@icp-sdk/auth` |
-| [ops/README.md](ops/README.md) | Ops folder structure & tooling |
-| [ops/templates/feature/](ops/templates/feature/) | `falcon m:f` scaffold templates |
-| [ops/templates/prompt/saas/](ops/templates/prompt/saas/README.md) | 10 ready-made full-stack SaaS product prompts |
+| [packages/falcon-cli/README.md](packages/falcon-cli/README.md) | Ops folder structure & tooling |
+| [packages/falcon-cli/templates/feature/](packages/falcon-cli/templates/feature/) | `falcon m:f` scaffold templates |
+| [packages/falcon-cli/templates/prompt/saas/](packages/falcon-cli/templates/prompt/saas/README.md) | 10 ready-made full-stack SaaS product prompts |
 
 ## Safety
 

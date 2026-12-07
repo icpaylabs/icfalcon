@@ -26,12 +26,11 @@
     "web3"
   ],
   "bin": {
-    "falcon": "bin/falcon.js",
-    "icfalcon": "bin/falcon.js"
+    "falcon": "packages/falcon-cli/bin/falcon.js",
+    "icfalcon": "packages/falcon-cli/bin/falcon.js"
   },
   "files": [
-    "bin",
-    "ops",
+    "packages/falcon-cli",
     "packages/create-icfalcon",
     "README.md",
     "CHANGELOG.md",

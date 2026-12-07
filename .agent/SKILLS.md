@@ -37,7 +37,7 @@ Every skill under `.agent/skills/<category>/<skillName>/SKILL.md` must have:
 **Validate before merge:**
 
 ```bash
-falcon sk:validate    # or: bash ops/scripts/audit/validate-skills.sh
+falcon sk:validate    # or: bash packages/falcon-cli/scripts/audit/validate-skills.sh
 ```
 
 Also runs as the first step of `falcon p:check`.

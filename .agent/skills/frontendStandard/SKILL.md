@@ -71,7 +71,7 @@ Setup installs every component automatically:
 falcon s:init
 ```
 
-Runs `npx shadcn@latest add --all` via `ops/scripts/setup/setup-frontend.sh`, then starts `npm run dev`.
+Runs `npx shadcn@latest add --all` via `packages/falcon-cli/scripts/setup/setup-frontend.sh`, then starts `npm run dev`.
 
 Manual add:
 

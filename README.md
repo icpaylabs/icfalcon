@@ -70,18 +70,18 @@ Installs the CLI, sets up backend + frontend, deploys locally, and starts the de
 ```bash
 git clone https://github.com/icpaylabs/icfalcon.git
 cd IcFalcon
-./ops/install.sh
+./packages/falcon-cli/install.sh
 falcon s:init
 ```
 
-`./ops/install.sh` links `falcon` to `~/.local/bin`. Ensure that directory is on your `PATH`.
+`./packages/falcon-cli/install.sh` links `falcon` to `~/.local/bin`. Ensure that directory is on your `PATH`.
 
 ---
 
 ## Quick start
 
 ```bash
-./ops/install.sh          # once — install falcon CLI
+./packages/falcon-cli/install.sh          # once — install falcon CLI
 falcon s:init             # setup + local deploy + dev server
 falcon b:test --local     # unit tests + canister build
 falcon p:check --local    # skills validate + backend + frontend build
@@ -212,7 +212,7 @@ IcFalcon/
 | First deploy | [docs/gettingStarted/README.md](docs/gettingStarted/README.md) |
 | Canister design | [docs/backend/README.md](docs/backend/README.md) |
 | UI and auth | [docs/frontend/README.md](docs/frontend/README.md) |
-| CLI and templates | [docs/ops/README.md](docs/ops/README.md) |
+| CLI and templates | [docs/packages/falcon-cli/README.md](docs/packages/falcon-cli/README.md) |
 | Hub packages | [docs/packages/README.md](docs/packages/README.md) |
 | AI agents | [docs/agents/README.md](docs/agents/README.md) · [AGENTS.md](AGENTS.md) |
 | Skill router | [.agent/SKILLS.md](.agent/SKILLS.md) |

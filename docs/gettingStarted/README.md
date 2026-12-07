@@ -3,7 +3,7 @@
 ## Architecture
 
 ```
-./ops/install.sh  →  falcon CLI on PATH
+./packages/falcon-cli/install.sh  →  falcon CLI on PATH
 falcon s:init     →  backend + frontend setup
 falcon r:start    →  local ICP replica
 falcon b:deploy   →  canister deploy
@@ -31,7 +31,7 @@ cd IcFalcon
 **Install CLI**
 
 ```bash
-./ops/install.sh
+./packages/falcon-cli/install.sh
 ```
 
 **Initialize**

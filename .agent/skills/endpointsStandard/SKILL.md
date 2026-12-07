@@ -61,7 +61,7 @@ include OrderApi(orderService, mwConfig);
 falcon m:f Order
 ```
 
-Template: [`ops/templates/feature/Api.mo.tpl`](../../../ops/templates/feature/Api.mo.tpl)
+Template: [`packages/falcon-cli/templates/feature/Api.mo.tpl`](../../../packages/falcon-cli/templates/feature/Api.mo.tpl)
 
 ## Related
 

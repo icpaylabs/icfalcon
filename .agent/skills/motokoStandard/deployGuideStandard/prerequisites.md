@@ -8,12 +8,12 @@
 | `mops` | Motoko package manager |
 | `moc` 1.6+ | Motoko compiler (via `falcon s:init`) |
 | `node` / `npm` | Frontend build |
-| `falcon` | Global CLI — `./ops/install.sh` |
+| `falcon` | Global CLI — `./packages/falcon-cli/install.sh` |
 
 ## One-time setup
 
 ```bash
-./ops/install.sh
+./packages/falcon-cli/install.sh
 falcon s:init
 ```
 

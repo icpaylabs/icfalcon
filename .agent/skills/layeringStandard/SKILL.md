@@ -54,7 +54,7 @@ falcon m:f Order          # in-canister feature: creates all layers + wires main
 falcon m:c Cronyfy        # micro-canister: standalone canister + Falcon Universe pub/sub
 ```
 
-Templates: [`ops/templates/feature/`](../../../ops/templates/feature/) and [`ops/templates/canister/`](../../../ops/templates/canister/)
+Templates: [`packages/falcon-cli/templates/feature/`](../../../packages/falcon-cli/templates/feature/) and [`packages/falcon-cli/templates/canister/`](../../../packages/falcon-cli/templates/canister/)
 
 ## Related
 

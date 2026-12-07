@@ -7,7 +7,7 @@
 | `mops` package not found | Lock out of date | `cd backend && mops install` |
 | Frontend calls fail locally | Wrong canister id / no root key | Check `.env.local`, `fetchRootKey()` |
 | Deploy traps on upgrade | Bad migration or transient storage | Check storage is not `transient` in `persistent actor` |
-| `falcon: command not found` | CLI not installed | `./ops/install.sh` |
+| `falcon: command not found` | CLI not installed | `./packages/falcon-cli/install.sh` |
 | Mainnet deploy blocked | No TTY | Run deploy in interactive terminal |
 | Zero tests reported | Wrong test runner | Use `backend/testing/`, not `mops test` |
 
