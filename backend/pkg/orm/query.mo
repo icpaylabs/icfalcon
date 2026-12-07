@@ -1,6 +1,7 @@
 import Array "mo:core/Array";
 import Map "mo:core/Map";
 import Order "mo:core/Order";
+import Queue "mo:core/Queue";
 import Set "mo:core/Set";
 import Text "mo:core/Text";
 import Types "./types";
@@ -120,14 +121,21 @@ module {
     };
 
     public func groupBy(keyFn : T -> Text) : Map.Map<Text, [T]> {
-      let groups = Map.empty<Text, [T]>();
+      let buckets = Map.empty<Text, Queue.Queue<T>>();
       for (r in records.values()) {
         let k = keyFn(r);
-        let existing = switch (groups.get(Text.compare, k)) {
-          case (?arr) { arr };
-          case (null) { [] };
+        switch (buckets.get(Text.compare, k)) {
+          case (?q) { Queue.pushBack(q, r) };
+          case (null) {
+            let q = Queue.empty<T>();
+            Queue.pushBack(q, r);
+            buckets.add(Text.compare, k, q);
+          };
         };
-        groups.add(Text.compare, k, Array.concat<T>(existing, [r]));
+      };
+      let groups = Map.empty<Text, [T]>();
+      for ((k, q) in buckets.entries()) {
+        groups.add(Text.compare, k, Queue.toArray(q));
       };
       groups;
     };

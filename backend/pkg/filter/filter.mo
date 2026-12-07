@@ -8,6 +8,12 @@ module {
     Array.find(items, predicate);
   };
   public func count<T>(items : [T], predicate : T -> Bool) : Nat {
-    Array.size(Array.filter(items, predicate));
+    var total : Nat = 0;
+    for (item in items.values()) {
+      if (predicate(item)) {
+        total += 1;
+      };
+    };
+    total;
   };
 };

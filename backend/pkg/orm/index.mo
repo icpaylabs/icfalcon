@@ -1,6 +1,7 @@
 import Array "mo:core/Array";
 import Iter "mo:core/Iter";
 import Map "mo:core/Map";
+import Queue "mo:core/Queue";
 import Result "mo:core/Result";
 import Set "mo:core/Set";
 import Text "mo:core/Text";
@@ -106,15 +107,15 @@ module {
     };
 
     public func insertMany(records : [T]) : Result.Result<[T], Text> {
-      var insertedIds : [Text] = [];
+      let insertedIds = Queue.empty<Text>();
       for (rec in records.values()) {
         switch (insert(rec)) {
           case (#ok(_)) {
-            insertedIds := Array.concat(insertedIds, [config.primaryKey(rec)]);
+            Queue.pushBack(insertedIds, config.primaryKey(rec));
           };
           case (#err(msg)) {
             // Roll back previously inserted records in this batch
-            for (id in insertedIds.values()) {
+            for (id in Queue.values(insertedIds)) {
               switch (get(id)) {
                 case (?r) { ignore delete(r) };
                 case (null) {};

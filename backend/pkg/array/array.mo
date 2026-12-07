@@ -1,25 +1,29 @@
 import Array "mo:core/Array";
+import Queue "mo:core/Queue";
 
 module {
   public func chunk<T>(items : [T], size : Nat) : [[T]] {
-    if (size == 0) return [];
-    var out : [[T]] = [];
-    var i = 0;
-    while (i < items.size()) {
-      let end = if (i + size > items.size()) items.size() else i + size;
-      out := Array.concat<[T]>(out, [Array.tabulate<T>(end - i, func(j : Nat) { items[i + j] })]);
-      i += size;
-    };
-    out;
+    if (size == 0 or items.size() == 0) return [];
+    let nChunks = (items.size() + size - 1) / size;
+    Array.tabulate<[T]>(nChunks, func(c : Nat) : [T] {
+      let start = c * size;
+      let end = if (start + size > items.size()) items.size() else start + size;
+      items.sliceToArray(start, end);
+    });
   };
   public func unique<T>(items : [T], eq : (T, T) -> Bool) : [T] {
-    var out : [T] = [];
+    let out = Queue.empty<T>();
     for (item in items.values()) {
-      switch (Array.find<T>(out, func(x : T) : Bool { eq(x, item) })) {
-        case (null) { out := Array.concat<T>(out, [item]) };
-        case (?_) {};
+      var seen = false;
+      for (x in Queue.values(out)) {
+        if (eq(x, item)) {
+          seen := true;
+        };
+      };
+      if (not seen) {
+        Queue.pushBack(out, item);
       };
     };
-    out;
+    Queue.toArray(out);
   };
 };

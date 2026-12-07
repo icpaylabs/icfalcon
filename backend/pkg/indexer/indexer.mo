@@ -1,21 +1,26 @@
+import Iter "mo:core/Iter";
 import Map "mo:core/Map";
+import Set "mo:core/Set";
 import Text "mo:core/Text";
-import Array "mo:core/Array";
 
 module {
-  public type Index = Map.Map<Text, [Text]>;
+  public type Index = Map.Map<Text, Set.Set<Text>>;
   public func empty() : Index { Map.empty() };
   public func add(idx : Index, field : Text, value : Text, id : Text) : () {
-    let current = switch (Map.get(idx, Text.compare, field # ":" # value)) {
-      case (?ids) ids;
-      case (null) [];
+    let key = field # ":" # value;
+    switch (Map.get(idx, Text.compare, key)) {
+      case (?bucket) { Set.add(bucket, Text.compare, id) };
+      case (null) {
+        let bucket = Set.empty<Text>();
+        Set.add(bucket, Text.compare, id);
+        Map.add(idx, Text.compare, key, bucket);
+      };
     };
-    Map.add(idx, Text.compare, field # ":" # value, Array.concat<Text>(current, [id]));
   };
   public func lookup(idx : Index, field : Text, value : Text) : [Text] {
     switch (Map.get(idx, Text.compare, field # ":" # value)) {
-      case (?ids) ids;
-      case (null) [];
+      case (?bucket) { Iter.toArray<Text>(Set.values(bucket)) };
+      case (null) { [] };
     };
   };
 };

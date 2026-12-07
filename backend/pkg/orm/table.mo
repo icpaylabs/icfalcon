@@ -1,4 +1,5 @@
 import Array "mo:core/Array";
+import Queue "mo:core/Queue";
 import Result "mo:core/Result";
 import Types "./types";
 import Index "./index";
@@ -54,14 +55,14 @@ module {
     };
 
     public func findManyByIds(ids : [Types.RecordId]) : [T] {
-      var results : [T] = [];
+      let results = Queue.empty<T>();
       for (id in ids.values()) {
         switch (manager.get(id)) {
-          case (?rec) { results := Array.concat<T>(results, [rec]) };
+          case (?rec) { Queue.pushBack(results, rec) };
           case (null) {};
         };
       };
-      results;
+      Queue.toArray(results);
     };
 
     public func update(id : Types.RecordId, updater : T -> T) : Result.Result<T, Text> {
