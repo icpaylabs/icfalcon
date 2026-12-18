@@ -5,7 +5,7 @@ Internet Computer app framework: Motoko backend, Next.js frontend, `falcon` ops 
 ## Quick start
 
 ```bash
-./packages/falcon-cli/install.sh
+npm i -g icfalcon            # or: ./packages/falcon-cli/install.sh
 falcon s:init
 ```
 
@@ -35,7 +35,9 @@ Hub: https://github.com/prasangapokharel/icp-hub
 | `backend/` | Motoko canister + `pkg/` |
 | `frontend/` | Next.js + Internet Identity |
 | `.agent/` | AI skills — start at [`.agent/SKILLS.md`](.agent/SKILLS.md) |
-| `ops/` | CLI, templates, docs |
+| `packages/falcon-cli/` | `falcon` CLI, scripts, templates |
+| `packages/create-icfalcon/` | `npx create-icfalcon` project scaffolder |
+| `docs/` | Framework & architecture guides |
 | `falcon.yaml` | Command config |
 | `hub/` | Package registry (gitignored — separate repo) |
 
@@ -50,7 +52,8 @@ Read [`.agent/SKILLS.md`](.agent/SKILLS.md) first — layered router (Foundation
 ```bash
 falcon sk:validate          # skills structure + links
 falcon audit code:motoko    # Motoko code style, layering & syntax (or: falcon a:c:m)
-falcon p:check --local      # skills + code audit + backend + frontend build
+falcon audit:security       # pre-deploy security & quality gate (or: falcon a:s / --fix)
+falcon p:check --local      # skills + security gate + backend + frontend build
 ```
 
 ### Core tasks
@@ -76,6 +79,8 @@ falcon p:check --local      # skills + code audit + backend + frontend build
 | Local deploy | `.agent/skills/guideStandard/localDeployStandard/SKILL.md` |
 | Production deploy | `.agent/skills/guideStandard/productionDeployStandard/SKILL.md` |
 | Canister deploy & cycles triage | `.agent/skills/deployStandard/SKILL.md` |
+| Stable memory & 400 GiB storage | `.agent/skills/stableStorageStandard/SKILL.md` |
+| Security & pre-deploy gate | `falcon audit:security` (`falcon a:s --fix`) |
 | Safety guardrails & restrictions | `.agent/skills/restrictionStandard/SKILL.md` |
 | ICPay controllers | `.agent/skills/icpayControllerStandard/SKILL.md` |
 | Custom domains / SSL | `.agent/skills/domainStandard/SKILL.md` |
@@ -146,6 +151,7 @@ Reference implementation (Phase 3): [docs/phase/3/PLAN.md](docs/phase/3/PLAN.md)
 ├── ormStandard/
 ├── cycleCostStandard/
 ├── versionStandard/
+├── stableStorageStandard/
 ├── restrictionStandard/
 ├── deployStandard/
 ├── extensionsStandard/

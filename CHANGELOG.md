@@ -2,6 +2,17 @@
 
 All notable changes to IcFalcon are documented here.
 
+## [0.3.8] - 2026-12-18
+
+### Added
+- **Modular Pre-Deploy Security & Quality Gate (`falcon a:s` / `falcon a:s --fix`)**: Added 4-stage security & quality checks (`01_universal.sh`, `02_motoko.sh`, `03_rust.sh`, `04_frontend.sh`) enforcing `inspect_message` ingress guards, no leaked secrets/PEMs, `mops verify`, orthogonal persistence, `--max-stable-pages 6553600` (400 GiB), `wasm_memory_limit: 1gib`, `_headers` / `_redirects` asset rules, and mainnet cycles runway checks.
+- **`stableStorageStandard` Skill**: Added `.agent/skills/stableStorageStandard/SKILL.md` for on-chain 400 GiB `mo:core/Region` storage, 1 MiB chunking, and upgrade safety.
+- **`icp-cli` Alignment**: Added `falcon canister:sync` (`falcon c:sync`), `falcon cycles:fund` (`falcon y:fund`), and aligned `canister-deploy.sh`, `canister-call.sh`, `canister-manage.sh`, and `cycles-op.sh` with `icp-cli` (`1.8+`).
+
+### Fixed
+- **CLI Spawn & Flags**: Fixed `packages/falcon-cli/bin/falcon.js` root/binary resolution, stripped `--production` / `--prod` / `--ic` / `--local` before forwarding args to `icp deploy`, and freed stale port `8000` / `icp-cli-network-launcher` processes before starting the local replica.
+- **Docs & Standards**: Synced `AGENTS.md` and `commandStandard` with `packages/falcon-cli/`, `create-icfalcon`, and all `falcon.yaml` commands.
+
 ## [0.3.7] - 2026-12-05
 
 ### Added
