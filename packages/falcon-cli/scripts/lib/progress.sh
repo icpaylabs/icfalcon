@@ -81,7 +81,7 @@ prog_success() {
   printf '%s└─────────────────────────────────────┘%s\n\n' "$PROG_GREEN" "$PROG_NC"
   printf '%s  Backend%s      online (local)\n' "$PROG_DIM" "$PROG_NC"
   printf '%s  Frontend%s     ready\n' "$PROG_DIM" "$PROG_NC"
-  printf '%s  Toolchain%s    Motoko 1.6.0\n' "$PROG_DIM" "$PROG_NC"
+  printf '%s  Toolchain%s    Motoko 2.2.7\n' "$PROG_DIM" "$PROG_NC"
   printf '%s  Dev server%s    http://localhost:3000\n' "$PROG_DIM" "$PROG_NC"
   printf '\n%sStarting dev server...%s\n' "$PROG_DIM" "$PROG_NC"
 }
