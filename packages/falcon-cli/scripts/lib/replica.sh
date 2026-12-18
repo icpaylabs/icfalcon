@@ -32,9 +32,17 @@ wait_for_replica() {
 }
 
 kill_lingering_replica_processes() {
+  if has_icp; then
+    (cd "$ROOT" && icp network stop 2>/dev/null || true)
+  fi
+  pkill -9 -f "icp-cli-network-launcher" 2>/dev/null || true
   pkill -9 -f "pocket-ic" 2>/dev/null || true
   pkill -9 -f "dfx start" 2>/dev/null || true
   pkill -9 -f "icx-proxy" 2>/dev/null || true
+  if command -v lsof >/dev/null 2>&1; then
+    lsof -ti :8000 2>/dev/null | xargs kill -9 2>/dev/null || true
+  fi
+  sleep 0.5
   local backend="${FALCON_BACKEND_DIR:-$PWD}"
   rm -f "$backend/.dfx/network/local/pid" 2>/dev/null || true
 }

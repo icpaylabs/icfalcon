@@ -7,6 +7,15 @@ CANISTER="${FALCON_CANISTER:-app}"
 ENV="${FALCON_ENV:-local}"
 [[ "${FALCON_NETWORK:-}" == "--network ic" ]] && ENV="ic"
 
+EXTRA_ARGS=()
+for arg in "$@"; do
+  case "$arg" in
+    --production|--prod|--ic) ENV="ic" ;;
+    --local) ENV="local" ;;
+    *) EXTRA_ARGS+=("$arg") ;;
+  esac
+done
+
 cd "$ROOT"
 
 # Mandatory pre-deploy security & quality gate
@@ -27,7 +36,7 @@ fi
 
 if command -v icp >/dev/null 2>&1 && [[ -f "$ROOT/icp.yaml" ]]; then
   echo "==> Deploying with icp-cli ($CANISTER to $ENV)"
-  DEPLOY_OUT="$(icp deploy "$CANISTER" -e "$ENV" "$@" 2>&1)" || {
+  DEPLOY_OUT="$(icp deploy "$CANISTER" -e "$ENV" ${EXTRA_ARGS[@]+"${EXTRA_ARGS[@]}"} 2>&1)" || {
     if echo "$DEPLOY_OUT" | grep -qi "Insufficient cycles"; then
       REQ_RAW="$(echo "$DEPLOY_OUT" | sed -nE 's/.*Requested:[[:space:]]*([0-9_]+).*/\1/p' | head -n 1 | tr -d '_')"
       AVAIL_RAW="$(echo "$DEPLOY_OUT" | sed -nE 's/.*available balance:[[:space:]]*([0-9_]+).*/\1/p' | head -n 1 | tr -d '_')"
