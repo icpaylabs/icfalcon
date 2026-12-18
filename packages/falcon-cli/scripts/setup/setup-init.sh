@@ -12,7 +12,7 @@ prog_header "Setup in progress"
 
 cd "$FALCON_BACKEND_DIR"
 prog_run "Installing backend packages" mops install
-prog_run "Pinning Motoko toolchain" mops toolchain use moc 1.6.0
+prog_run "Pinning Motoko toolchain" mops toolchain use moc 2.2.7
 
 bash "$ROOT/packages/falcon-cli/scripts/setup/setup-frontend.sh"
 

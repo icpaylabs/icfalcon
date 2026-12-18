@@ -30,12 +30,27 @@ function wantsRedirectTransport(options?: LoginOptions): boolean {
   return prefersRedirectTransport()
 }
 
+function getAuthHost(authorizeUrl: string): string {
+  // Mainnet Internet Identity (rdmx6-jaaaa-aaaaa-aaadq-cai) does not exist on
+  // the local replica, so route AuthClient's II agent to icp-api.io unless a
+  // local II URL is configured.
+  if (
+    authorizeUrl.startsWith("https://identity.ic0.app") ||
+    authorizeUrl.startsWith("https://id.ai") ||
+    authorizeUrl.startsWith("https://identity.internetcomputer.org")
+  ) {
+    return "https://icp-api.io"
+  }
+  return getHost()
+}
+
 function clientOptions(options?: LoginOptions) {
   const redirect = wantsRedirectTransport(options)
-  const host = getHost()
+  const authorizeUrl = getIdentityProvider()
+  const host = getAuthHost(authorizeUrl)
   return {
     identityProvider: {
-      authorizeUrl: getIdentityProvider(),
+      authorizeUrl,
       canisterId: II_BACKEND_CANISTER_ID,
     },
     agentOptions: { host },

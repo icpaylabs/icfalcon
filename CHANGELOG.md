@@ -2,6 +2,13 @@
 
 All notable changes to IcFalcon are documented here.
 
+## [0.3.10] - 2026-12-18
+
+### Fixed
+- **`setup-init.sh` Motoko Toolchain Pin**: Updated `mops toolchain use moc 1.6.0` to `moc 2.2.7` so fresh `create-icfalcon` projects do not downgrade `backend/mops.toml` and hit `M0219`/`M0220` errors.
+- **Tracked `Orm.test.mo`**: Added `backend/testing/pkg/Orm.test.mo` to git so `TestRunner.mo` compiles cleanly on fresh clones.
+- **Local Internet Identity Routing**: Updated `frontend/services/auth/auth.ts` (`getAuthHost`) to route `AuthClient`'s II agent to `https://icp-api.io` when `NEXT_PUBLIC_II_URL` points to mainnet Internet Identity (`identity.ic0.app` / `id.ai`), eliminating `IC0301: Canister rdmx6-jaaaa-aaaaa-aaadq-cai not found` on local dev.
+
 ## [0.3.9] - 2026-12-18
 
 ### Changed
