@@ -2,6 +2,11 @@
 
 All notable changes to IcFalcon are documented here.
 
+## [0.3.9] - 2026-12-18
+
+### Changed
+- **Release `0.3.9`**: Published latest `icfalcon` and `create-icfalcon` packages with `AGENTS.md`, `commandStandard`, modular pre-deploy security gate, `icp-cli` alignment, and port `8000` / `--production` CLI fixes.
+
 ## [0.3.8] - 2026-12-18
 
 ### Added
