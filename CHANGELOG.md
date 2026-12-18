@@ -2,6 +2,12 @@
 
 All notable changes to IcFalcon are documented here.
 
+## [0.3.11] - 2026-12-18
+
+### Improved
+- **`create-icfalcon` `icp` / `dfx` Check**: Updated `checkPrerequisites()` in `packages/create-icfalcon/bin/create-icfalcon.js` to accept `icp` (`icp-cli`) or `dfx` instead of requiring legacy `dfx` alone.
+- **CI Fresh-Clone Smoke Test**: Added `fresh-clone-smoke` job to `.github/workflows/ci.yml` (`mops install && mops test` on a clean checkout) to catch untracked files or toolchain mismatches before release.
+
 ## [0.3.10] - 2026-12-18
 
 ### Fixed

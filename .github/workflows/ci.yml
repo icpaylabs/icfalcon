@@ -49,3 +49,23 @@ jobs:
       - name: Next.js Static Export Build
         working-directory: frontend
         run: npm run build
+
+  fresh-clone-smoke:
+    name: Fresh Clone Motoko Test Smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout Clean Repo (create-icfalcon parity)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version: 22
+
+      - name: Install mops & Run Motoko Backend Tests
+        run: |
+          npm install -g ic-mops
+          cd backend
+          mops install
+          mops test

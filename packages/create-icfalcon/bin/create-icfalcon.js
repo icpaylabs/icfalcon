@@ -96,11 +96,16 @@ function checkPrerequisites() {
     { name: "git", hint: "https://git-scm.com/downloads" },
     { name: "node", hint: "https://nodejs.org" },
     { name: "npm", hint: "included with Node.js" },
-    { name: "dfx", hint: "sh -ci \"$(curl -fsSL https://internetcomputer.org/install.sh)\"" },
     { name: "mops", hint: "npm install -g ic-mops" },
   ]
 
   const missing = required.filter((item) => !hasCommand(item.name))
+  if (!hasCommand("icp") && !hasCommand("dfx")) {
+    missing.push({
+      name: "icp (or dfx)",
+      hint: "npm install -g @icp-sdk/icp-cli  (or https://internetcomputer.org/install.sh)",
+    })
+  }
 
   if (missing.length === 0) {
     return
