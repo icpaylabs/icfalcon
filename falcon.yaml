@@ -52,6 +52,7 @@ commands:
   prod:ship:
     confirm: true
     steps:
+      - bash packages/falcon-cli/scripts/audit/security/pre-deploy-check.sh
       - packages/falcon-cli/scripts/canister/canister-deploy.sh
       - npm run build --prefix frontend
 
@@ -59,8 +60,7 @@ commands:
     confirm: false
     steps:
       - bash packages/falcon-cli/scripts/audit/validate-skills.sh
-      - bash packages/falcon-cli/scripts/audit/motoko/validate-code.sh
-      - packages/falcon-cli/scripts/backend/backend-build.sh
+      - bash packages/falcon-cli/scripts/audit/security/pre-deploy-check.sh
       - npm run build --prefix frontend
 
   skills:validate:
@@ -71,6 +71,10 @@ commands:
   audit:motoko:
     confirm: false
     script: packages/falcon-cli/scripts/audit/motoko/validate-code.sh
+
+  audit:security:
+    confirm: false
+    script: packages/falcon-cli/scripts/audit/security/pre-deploy-check.sh
 
   # ── canister ───────────────────────────────────────
   canister:status:
@@ -92,8 +96,7 @@ commands:
 
   canister:info:
     confirm: false
-    steps:
-      - dfx canister info {{canister}} {{network}}
+    script: packages/falcon-cli/scripts/canister/canister-manage.sh status
 
   canister:call:
     confirm: false
@@ -101,20 +104,15 @@ commands:
 
   canister:logs:
     confirm: false
-    steps:
-      - dfx canister logs {{canister}} {{network}}
+    script: packages/falcon-cli/scripts/canister/canister-manage.sh logs
 
   canister:snapshot:create:
     confirm: false
-    steps:
-      - dfx canister stop {{canister}} {{network}}
-      - dfx canister snapshot create {{canister}} {{network}}
-      - dfx canister start {{canister}} {{network}}
+    script: packages/falcon-cli/scripts/canister/canister-manage.sh snapshot_create
 
   canister:snapshot:list:
     confirm: false
-    steps:
-      - dfx canister snapshot list {{canister}} {{network}}
+    script: packages/falcon-cli/scripts/canister/canister-manage.sh snapshot_list
 
   canister:snapshot:load:
     confirm: true
@@ -264,8 +262,7 @@ commands:
   # ── users ──────────────────────────────────────────
   users:count:
     confirm: false
-    steps:
-      - dfx canister call {{canister}} status --query {{network}}
+    script: packages/falcon-cli/scripts/canister/canister-call.sh status
 
   # ── frontend ───────────────────────────────────────
   frontend:dev:
@@ -326,6 +323,8 @@ aliases:
   # production
   p:ship: prod:ship
   p:check: prod:check
+  a:s: audit:security
+  a:sec: audit:security
   # canister
   c:status: canister:status
   c:ping: canister:ping

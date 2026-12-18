@@ -111,6 +111,15 @@ falcon b:test --local
 
 ---
 
+## On-Chain & Network Latency Rules
+
+- **Prefer `query` over `update` for reads**: `query` calls skip consensus (~100–167 ms) vs `update` calls (~1.75–2s). Use **certified variables** for tamperproof reads at query speed.
+- **Cache hot data in heap (`transient`)**: Stable memory reads are slower than heap memory; keep hot lookup structures in `transient` heap caches synced with stable storage.
+- **No hot-path inter-canister calls**: An inter-canister call inside a query adds at least one consensus round. Sync cross-canister state asynchronously via timers instead.
+- **Subnet scheduling**: On heavily loaded subnets, configure `compute_allocation: 1` (1%) so the canister is scheduled at least once every 100 rounds.
+
+---
+
 ## Related
 
 | Topic | Path |

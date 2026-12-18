@@ -85,11 +85,11 @@ falcon f:prod
 Mainnet deployment requires affirmative confirmations and valid cycles. Follow these sequential steps:
 
 ### Step 1: Pre-Flight Verification
-Always verify code quality, skill structure, and compilation before pushing to mainnet:
+Always verify code quality, security gate, skill structure, and compilation before pushing to mainnet:
 ```bash
-falcon p:check --local
+falcon a:s               # Hard pre-deploy security & quality gate (mainnet mode)
+falcon p:check --local   # Skills + security gate + Motoko audit/tests + Next.js static export
 ```
-*Ensures skills validate, 35 Motoko files pass linter, canister builds, and Next.js static export succeeds.*
 
 ### Step 2: Check Identity & Cycles
 ```bash
@@ -149,8 +149,9 @@ NEXT_PUBLIC_II_URL=https://identity.ic0.app
 falcon f:build
 
 # 3. Ship assets to asset canister or static host
-#    If using an asset canister script (e.g. backend/scripts/deploy-frontend.sh):
-#    cd backend && bash scripts/deploy-frontend.sh
+#    For asset-only / _headers / _redirects / .well-known updates (no Wasm change):
+#    falcon c:sync
+#    Or full deploy: icp deploy -e ic
 #    Verify /.well-known/ (e.g. ii-alternative-origins / ic-domains) after deploy.
 ```
 
@@ -172,9 +173,11 @@ falcon f:build
 | `falcon f:dev` | Local | `3000` | Next.js development server with hot-reload |
 | `falcon f:build` | Both | - | Next.js 15 static export to `frontend/out/` |
 | `falcon f:prod` | Local | `3000` | Local HTTP preview of `frontend/out/` |
-| `falcon b:deploy` | Mainnet | `icp-api.io` | Mainnet backend upgrade deploy |
+| `falcon b:deploy` | Mainnet | `icp-api.io` | Mainnet backend upgrade deploy (runs `falcon a:s` gate first) |
+| `falcon c:sync` | Both | - | Syncs static assets, `_headers`, `_redirects`, and `.well-known/` without Wasm reinstall |
+| `falcon a:s` | Both | - | Zero-dependency pre-deploy security & quality gate |
 | `falcon y:fund` | Mainnet | - | Displays Account ID & terminal QR code for cycle top-up |
-| `falcon p:check --local` | Local | - | Full CI test: skills + Motoko lint + build + frontend export |
+| `falcon p:check --local` | Local | - | Full CI test: skills + security gate + Motoko lint + build + frontend export |
 
 ---
 

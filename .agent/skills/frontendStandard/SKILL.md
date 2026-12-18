@@ -220,6 +220,21 @@ Env: `frontend/.env.example` — `NEXT_PUBLIC_CANISTER_ID_APP`, `NEXT_PUBLIC_DFX
 
 ---
 
+## Static-Site Headers, Caching & Routing (`_headers` / `_redirects`)
+
+ICP Asset Canisters automatically provide `ETag` (`304 Not Modified`), gzip/Brotli compression, and cryptographic response certification, **but apply no default `Cache-Control` or security headers**:
+
+- **`frontend/public/_headers`** (copied into `frontend/out/_headers`):
+  - Patterns match **files, not URLs** (use `/index.html`, `/*.html`, `/_next/static/*`, `/assets/*`).
+  - Matching blocks combine; `Content-Type:` overrides stored media types.
+  - **Never** include reserved headers (rejected at deploy): `Content-Length`, `Content-Encoding`, `ETag`, `Transfer-Encoding`, `Accept-Ranges`, `Content-Range`, `IC-Certificate`, `IC-CertificateExpression`, `Location`.
+- **`frontend/public/_redirects`**:
+  - Include `/*  /index.html  200` for SPA fallback routing and always use leading-slash absolute paths (`/assets/...`, `/_next/...`) so nested routes never 404.
+- **Perceived Latency**: Render last-viewed canister responses from `IndexedDB` / SWR cache first, then refresh from canister `query` calls (~100–167 ms) in the background.
+- **`sync` vs. `deploy`**: Use **`falcon f:build && falcon c:sync`** (`icp sync <frontend> -e ic`) when only static assets, `_headers`, `_redirects`, or `.well-known/ic-domains` changed (fast upload, no Wasm reinstall). Use **`icp deploy`** / **`falcon b:deploy`** when canister Wasm code changed.
+
+---
+
 ## Code style
 
 - No comments in source files

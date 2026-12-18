@@ -57,6 +57,14 @@ if command -v icp >/dev/null 2>&1 && [[ -f "$ROOT/icp.yaml" ]]; then
     logs)
       icp canister logs "$CANISTER" -e "$ENV" "$@"
       ;;
+    snapshot_create)
+      icp canister stop "$CANISTER" -e "$ENV"
+      icp canister snapshot create "$CANISTER" -e "$ENV" "$@"
+      icp canister start "$CANISTER" -e "$ENV"
+      ;;
+    snapshot_list)
+      icp canister snapshot list "$CANISTER" -e "$ENV" "$@"
+      ;;
     *)
       icp canister "$SUBCOMMAND" "$CANISTER" -e "$ENV" "$@"
       ;;
@@ -92,6 +100,14 @@ else
       ;;
     logs)
       dfx canister logs "$CANISTER" --network "$NET" "$@"
+      ;;
+    snapshot_create)
+      dfx canister stop "$CANISTER" --network "$NET"
+      dfx canister snapshot create "$CANISTER" --network "$NET" "$@"
+      dfx canister start "$CANISTER" --network "$NET"
+      ;;
+    snapshot_list)
+      dfx canister snapshot list "$CANISTER" --network "$NET" "$@"
       ;;
     *)
       dfx canister "$SUBCOMMAND" "$CANISTER" --network "$NET" "$@"

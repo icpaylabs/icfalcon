@@ -14,7 +14,14 @@ cd "$ROOT"
 if command -v icp >/dev/null 2>&1; then
   case "$SUBCOMMAND" in
     balance|bal)
-      icp cycles balance -e "$ENV" "$@" 2>/dev/null || icp canister status "$CANISTER" -e "$ENV" "$@"
+      OUT="$(icp cycles balance -e "$ENV" "$@" 2>&1 || icp canister status "$CANISTER" -e "$ENV" "$@")"
+      RAW="$(echo "$OUT" | grep -oE '[0-9_]+' | head -n 1 | tr -d '_' || true)"
+      if [[ -n "$RAW" ]]; then
+        FMT="$(awk -v c="$RAW" 'BEGIN { if (c>=1e12) printf "%.2f T", c/1e12; else if (c>=1e9) printf "%.2f B", c/1e9; else printf "%.2f M", c/1e6 }')"
+        echo "Cycles Balance ($ENV): $FMT ($RAW cycles)"
+      else
+        echo "$OUT"
+      fi
       ;;
     mint)
       icp cycles mint -e "$ENV" "$@"

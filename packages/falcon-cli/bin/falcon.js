@@ -1,12 +1,11 @@
 #!/usr/bin/env node
 
-const { spawn, spawnSync } = require("child_process")
+const { spawn } = require("child_process")
 const fs = require("fs")
 const path = require("path")
 
 const args = process.argv.slice(2)
 
-// Function to find falcon.yaml upwards from cwd
 function findFalconYaml(startDir = process.cwd()) {
   let current = startDir
   while (true) {
@@ -23,17 +22,23 @@ function findFalconYaml(startDir = process.cwd()) {
   return null
 }
 
+function resolveProjectFalconBin(projectRoot) {
+  const candidates = [
+    path.join(projectRoot, "packages", "falcon-cli", "falcon"),
+    path.join(projectRoot, "ops", "falcon"),
+    path.join(__dirname, "..", "falcon"),
+  ]
+  return candidates.find((p) => fs.existsSync(p)) || null
+}
+
 const project = findFalconYaml()
 
-// Scaffolding helper: if not inside project, or explicitly asked to create
 const isCreateCommand =
   !project ||
   args[0] === "new" ||
-  args[0] === "create" ||
-  (args.length === 1 && !args[0].startsWith("-") && !args[0].includes(":") && args[0] !== "help")
+  args[0] === "create"
 
 if (isCreateCommand) {
-  // Pass to scaffolder
   const scaffolderPath = path.join(__dirname, "..", "..", "create-icfalcon", "bin", "create-icfalcon.js")
   if (fs.existsSync(scaffolderPath)) {
     const scaffoldArgs = args[0] === "new" || args[0] === "create" ? args.slice(1) : args
@@ -44,8 +49,11 @@ if (isCreateCommand) {
     process.exit(1)
   }
 } else {
-  // Inside existing project: run packages/falcon-cli/falcon
-  const falconBin = path.join(project.root, "packages", "falcon-cli", "falcon")
+  const falconBin = resolveProjectFalconBin(project.root)
+  if (!falconBin) {
+    console.error("IcFalcon: Could not locate falcon CLI executable.")
+    process.exit(1)
+  }
   const child = spawn(falconBin, args, { stdio: "inherit", cwd: project.root })
   child.on("exit", (code) => process.exit(code || 0))
 }

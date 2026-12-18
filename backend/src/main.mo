@@ -1,3 +1,4 @@
+import Blob "mo:core/Blob";
 import Principal "mo:core/Principal";
 import HealthApi "api/v1/Health";
 import AuthApi "api/v1/Auth";
@@ -51,4 +52,9 @@ actor App {
   include ShopApi(shopService, mwConfig);
   include ProductApi(productService, mwConfig);
   include WalletApi(walletService, transferService, transactionService, mwConfig);
+
+  system func inspect({ caller : Principal; arg : Blob; msg : Any }) : Bool {
+    if (Principal.isAnonymous(caller)) return false;
+    Blob.size(arg) <= 1_048_576;
+  };
 };

@@ -52,6 +52,7 @@ Installation (once per machine):
 | Stop the local IC replica | `falcon replica:stop` | `falcon r:stop` | Local |
 | Audit Motoko code style, layering & syntax | `falcon audit:motoko` | `falcon a:c:m` | Any |
 | Auto-fix EOF newlines & whitespace | `falcon audit:motoko --fix` | `falcon a:c:m -f` | Any |
+| Run pre-deploy security & quality gate | `falcon audit:security` | `falcon a:s` | Local / IC |
 | Run all Motoko unit tests + compiler check | `falcon backend:test` | `falcon b:test --local` | Local |
 | Scaffold full-stack feature (Map storage) | `falcon make:feature <Name>` | `falcon m:f <Name>` | Host |
 | Scaffold full-stack feature (FalconORM 3NF) | `falcon make:feature <Name> --orm` | `falcon m:f <Name> --orm` | Host |
@@ -65,6 +66,7 @@ Installation (once per machine):
 | Rollback canister to snapshot ID | `falcon canister:snapshot:load <id>` | `falcon c:sn:load <id>` | Local / IC |
 | Fetch execution logs from canister | `falcon canister:logs` | `falcon c:logs` | Local / IC |
 | Check cycles balance of canister | `falcon cycles:balance` | `falcon y:bal` | Local / IC |
+| Sync assets / headers / domains (no Wasm reinstall) | `falcon canister:sync` | `falcon c:sync` | Local / IC |
 | Query registered user count | `falcon users:count` | `falcon u:count` | Local / IC |
 | Start Next.js frontend dev server | `falcon frontend:dev` | `falcon f:dev` | Local |
 | Build static frontend asset export | `falcon frontend:build` | `falcon f:build` | Host |
@@ -158,6 +160,7 @@ IcFalcon is fully migrated to the modern **`icp-cli`** (`icp 1.8+`) toolchain, r
 | **Inspect Project** | `falcon project:show` | `icp project show` | `icp.yaml` |
 | **Deploy Local** | `falcon b:deploy --local` | `icp deploy app -e local` | `icp.yaml` |
 | **Deploy Mainnet** | `falcon b:deploy` | `icp deploy app -e ic` | `icp.yaml` |
+| **Sync Assets Only** | `falcon c:sync` | `icp sync <canister> -e ic` | `icp.yaml` |
 | **Local Network** | `falcon r:start --local` | `icp network start` | `icp.yaml` (`managed`) |
 | **Stop Network** | `falcon r:stop` | `icp network stop` | `icp.yaml` |
 | **Canister Call** | `falcon c:call <fn>` | `icp canister call app <fn>` | Candid `.did` |

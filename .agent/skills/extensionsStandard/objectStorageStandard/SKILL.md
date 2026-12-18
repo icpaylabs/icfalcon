@@ -220,3 +220,4 @@ Check `backend/mops.toml` lists the object storage dependency after add.
 | Camera capture | [`../cameraStandard/SKILL.md`](../cameraStandard/SKILL.md) |
 | Frontend | [`../../frontendStandard/SKILL.md`](../../frontendStandard/SKILL.md) |
 | Integration | [`../../integrationStandard/SKILL.md`](../../integrationStandard/SKILL.md) |
+| On-chain stable storage (`Region`) | [`../../stableStorageStandard/SKILL.md`](../../stableStorageStandard/SKILL.md) |

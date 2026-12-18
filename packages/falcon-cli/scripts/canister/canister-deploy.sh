@@ -9,6 +9,11 @@ ENV="${FALCON_ENV:-local}"
 
 cd "$ROOT"
 
+# Mandatory pre-deploy security & quality gate
+if [[ "${FALCON_SKIP_SECURITY_GATE:-0}" != "1" ]]; then
+  bash "$ROOT/packages/falcon-cli/scripts/audit/security/pre-deploy-check.sh"
+fi
+
 # Auto-ensure replica is running if deploying to local
 if [[ "$ENV" == "local" ]]; then
   # shellcheck source=lib/replica.sh
@@ -22,7 +27,21 @@ fi
 
 if command -v icp >/dev/null 2>&1 && [[ -f "$ROOT/icp.yaml" ]]; then
   echo "==> Deploying with icp-cli ($CANISTER to $ENV)"
-  icp deploy "$CANISTER" -e "$ENV" "$@"
+  DEPLOY_OUT="$(icp deploy "$CANISTER" -e "$ENV" "$@" 2>&1)" || {
+    if echo "$DEPLOY_OUT" | grep -qi "Insufficient cycles"; then
+      REQ_RAW="$(echo "$DEPLOY_OUT" | sed -nE 's/.*Requested:[[:space:]]*([0-9_]+).*/\1/p' | head -n 1 | tr -d '_')"
+      AVAIL_RAW="$(echo "$DEPLOY_OUT" | sed -nE 's/.*available balance:[[:space:]]*([0-9_]+).*/\1/p' | head -n 1 | tr -d '_')"
+      FMT_REQ="$(awk -v c="${REQ_RAW:-2000000000000}" 'BEGIN { if (c>=1e12) printf "%.2f T", c/1e12; else if (c>=1e9) printf "%.2f B", c/1e9; else printf "%.2f M", c/1e6 }')"
+      FMT_AVAIL="$(awk -v c="${AVAIL_RAW:-0}" 'BEGIN { if (c>=1e12) printf "%.2f T", c/1e12; else if (c>=1e9) printf "%.2f B", c/1e9; else printf "%.2f M", c/1e6 }')"
+      echo ""
+      echo "✗ Insufficient cycles: balance $FMT_AVAIL, need $FMT_REQ." >&2
+      echo "  → Run: falcon y:fund (or icp cycles mint --icp 0.5 -e ic)" >&2
+      exit 1
+    fi
+    echo "$DEPLOY_OUT" >&2
+    exit 1
+  }
+  echo "$DEPLOY_OUT"
 else
   NET="local"
   [[ "$ENV" == "ic" ]] && NET="ic"
