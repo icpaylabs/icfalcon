@@ -60,10 +60,10 @@ if [[ -d "$FALCON_BACKEND_DIR" ]]; then
   MOPS_TOML="$FALCON_BACKEND_DIR/mops.toml"
   if [[ -f "$MOPS_TOML" ]]; then
     if grep -q 'core *= *' "$MOPS_TOML"; then
-      sed -i.bak -E 's/core *= *"[^"]*"/core = "2.7.1"/' "$MOPS_TOML" && rm -f "$MOPS_TOML.bak"
+      sed -i.bak -E 's/core *= *"[^"]*"/core = "2.7.2"/' "$MOPS_TOML" && rm -f "$MOPS_TOML.bak"
     elif grep -q '\[dependencies\]' "$MOPS_TOML"; then
       sed -i.bak '/\[dependencies\]/a\
-core = "2.7.1"
+core = "2.7.2"
 ' "$MOPS_TOML" && rm -f "$MOPS_TOML.bak"
     fi
 
@@ -81,7 +81,7 @@ moc = "2.2.7"
   fi
 
   cd "$FALCON_BACKEND_DIR"
-  prog_run "Syncing backend packages (mo:core@2.7.1)" mops install
+  prog_run "Syncing backend packages (mo:core@2.7.2)" mops install
   prog_run "Pinning Motoko toolchain (moc 2.2.7)" mops toolchain use moc 2.2.7
 fi
 
@@ -104,7 +104,7 @@ echo "Updated to Latest:"
 echo "  ✓ packages/falcon-cli/             (Framework CLI, scripts, and linters)"
 echo "  ✓ .agent/skills/   (Latest Motoko 2.2 & mo:core 2.7 agent skills)"
 echo "  ✓ backend/pkg/     (Standard Hub packages with 0 warnings)"
-echo "  ✓ Toolchain        (moc 2.2.7, mo:core 2.7.1)"
+echo "  ✓ Toolchain        (moc 2.2.7, mo:core 2.7.2)"
 echo ""
 echo "Tip: To update global npm packages, run:"
 echo "  npm install -g icfalcon@latest create-icfalcon@latest"

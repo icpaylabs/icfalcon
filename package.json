@@ -1,6 +1,6 @@
 {
   "name": "icfalcon",
-  "version": "0.3.11",
+  "version": "0.3.12",
   "description": "Internet Computer app framework: Motoko backend, Next.js frontend, falcon ops CLI.",
   "license": "MIT",
   "author": "prasangapokharel",

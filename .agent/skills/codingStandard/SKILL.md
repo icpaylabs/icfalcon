@@ -48,6 +48,13 @@ When writing Motoko using `mo:core` (2.x), always use modern standard library me
 | List | `mo:core/List` or `mo:core/pure/List` | `mo:base/List` | Use `list.add` / `list.put`, never `push` |
 | Implicit `Records` / `Variants` / `Unit` | `import Records "mo:core/Records"` | Manual record `toText` / `equal` | Derives `toText`, `equal`, and `compare` for records & variants (`mo:core 2.7+`) |
 
+### `mo:core@2.7.2` Module Map
+
+- **Collections (imperative / stable):** `Array`, `VarArray`, `List`, `Map`, `Set`, `Queue`, `Stack`, `PriorityQueue`, `WeakReference`
+- **Pure Functional (`mo:core/pure/*`):** `pure/List`, `pure/Map`, `pure/Set`, `pure/Queue`, `pure/RealTimeQueue`
+- **Primitives & Binary:** `Bool`, `Char`, `Text`, `Blob`, `Base64`, `Int`, `Int8/16/32/64`, `Nat`, `Nat8/16/32/64`, `Float`, `Float32`, `Option`, `Result`, `Order`, `Tuples`, `Iter`, `Func`, `Types`, `Records`, `Variants`, `Unit`
+- **IC System & Runtime:** `InternetComputer`, `Principal`, `CallerAttributes`, `CertifiedData`, `Cycles`, `Region` (400 GiB stable memory), `Timer`, `Time`, `Random`, `Runtime`, `Error`, `Debug`
+
 ---
 
 ## File and module layout

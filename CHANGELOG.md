@@ -2,6 +2,11 @@
 
 All notable changes to IcFalcon are documented here.
 
+## [0.3.12] - 2026-12-21
+
+### Changed
+- **`mo:core` Upgrade (`2.7.2`)**: Upgraded `backend/mops.toml`, `backend/mops.lock`, `packages/falcon-cli/scripts/setup/framework-update.sh`, and `versionStandard` to `core@2.7.2` (fixing `List.fill` / reverse-iteration guards and `pure/Map.take` / `pure/Set` improvements), and added the complete `mo:core@2.7.2` module map to `codingStandard`.
+
 ## [0.3.11] - 2026-12-18
 
 ### Improved

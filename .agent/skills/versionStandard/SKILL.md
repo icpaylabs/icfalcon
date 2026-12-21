@@ -45,7 +45,7 @@ Internet Computer tooling and client libraries evolve rapidly. Deprecated packag
 | Tool / Package | Version | Invariant |
 |---|---|---|
 | **`moc` (Compiler)** | `2.2.7` | Enhanced Orthogonal Persistence (EOP) by default (`actor`, dot notation, `.values()`). |
-| **`mo:core`** | `^2.7.1` | Official pure standard library (includes `Records`, `Variants`, `Unit`). Strict ban on `mo:base`. |
+| **`mo:core`** | `^2.7.2` | Official pure standard library (includes `Records`, `Variants`, `Unit`, `Region`, `Timer`). Strict ban on `mo:base`. |
 | **`mops`** | `^3.5.0` | Package manager for Motoko packages. |
 | **`dfx`** | `0.32.0+` | Replica runner, Wasm compilation, and snapshot manager. |
 
