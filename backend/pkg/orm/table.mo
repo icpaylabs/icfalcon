@@ -1,4 +1,3 @@
-import Array "mo:core/Array";
 import Queue "mo:core/Queue";
 import Result "mo:core/Result";
 import Types "./types";

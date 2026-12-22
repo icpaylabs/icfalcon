@@ -171,6 +171,18 @@ IcFalcon is fully migrated to the modern **`icp-cli`** (`icp 1.8+`) toolchain, r
 | **Canister Call** | `falcon c:call <fn>` | `icp canister call app <fn>` | Candid `.did` |
 | **Canister Status** | `falcon c:status` | `icp canister status app` | Network state |
 
+### Native `mops` (`3.8+`) Power Commands (`cd backend`)
+
+| Command | Purpose |
+|---|---|
+| `mops install --locked` | Enforce exact `mops.lock` parity in CI |
+| `mops verify` | Audit installed packages against `mops.lock` hashes |
+| `mops check-stable` | Verify stable-variable upgrade compatibility |
+| `mops check-candid <new.did> <old.did>` | Verify Candid backward compatibility |
+| `mops lint` / `mops fmt` | Run `lintoko` linter and `mo-fmt` formatter |
+| `mops watch` | Watch `*.mo` files and rerun checks on save |
+| `mops outdated` | Check for newer `mops.toml` dependency versions |
+
 ---
 
 ## 4. Invariants & Rules

@@ -327,7 +327,11 @@ if $CHECK_COMPILER; then
           [[ -n "$arg" ]] && local_sources+=("$arg")
         done < <(cd "$BACKEND_DIR" && mops sources 2>/dev/null | xargs -n1 || true)
       fi
-      if (cd "$BACKEND_DIR" && "$MOC_BIN" --check "${local_sources[@]}" --package pkg pkg --package app src src/main.mo 2>&1); then
+      ai_flag=()
+      if "$MOC_BIN" --help 2>&1 | grep -q -- "--ai-errors"; then
+        ai_flag=(--ai-errors)
+      fi
+      if (cd "$BACKEND_DIR" && "$MOC_BIN" --check "${ai_flag[@]}" "${local_sources[@]}" --package pkg pkg --package app src src/main.mo 2>&1); then
         echo -e "${GREEN}✓${NC} moc compiler check passed for backend/src/main.mo"
       else
         err "moc compiler check failed for backend/src/main.mo"

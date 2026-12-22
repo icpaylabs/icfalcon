@@ -7,4 +7,10 @@ description = "IcFalcon Motoko backend"
 core = "2.7.2"
 
 [toolchain]
-moc = "2.2.7"
+moc = "2.3.1"
+
+[moc]
+args = ["--ai-errors"]
+
+[canisters.app]
+main = "src/main.mo"

@@ -109,4 +109,30 @@ Full endpoint reference: [ledger-api.internetcomputer.org/swagger-ui/](https://l
 
 Full endpoint reference: [sns-api.internetcomputer.org/docs](https://sns-api.internetcomputer.org/docs)
 
+---
+
+## Query Language (`#language`), Limits (`#limits`), Failures (`#failures`), Entity Errors (`#entity-errors`) & HTTP (`#http`)
+
+### 1. Query Language (`#language`)
+The Dashboard OQL / Read API (`gsmzf-bqaaa-aaaam-ajeyq-cai`) exposes typed entities (`proposals`, `series`, `points`, `errors`, `datacenters`, `subnets`, `nodes`, `nodeOperators`, `knownNeurons`, `nodeProviders`, `snses`, `nodeProviderPayouts`) with `schema()` access modes (public, controller-only, user-specific). Always project only needed fields and bound selections with `limit` (recommended `<= 100` via `Http.clampLimit`).
+
+### 2. Limits & Resource Caps (`#limits`)
+- **Query Instruction Cap:** **5 billion (`5_000_000_000`) instructions** per query. Unbounded scans or broad substring filters fail with instruction limit errors (`IC0522`).
+- **Ingress Payload Cap:** **2 MiB** max ingress argument (`IcFalcon` enforces `1 MiB` = `1_048_576` bytes in `system func inspect`).
+- **Query Reply Cap:** **3 MiB** max reply (`IcFalcon` enforces `2 MiB` = `2_097_152` bytes in `Http.MAX_REPLY_BYTES`).
+- **Boundary Node Timeout:** **30 seconds** per HTTP request.
+- **Public API Rate Limit:** ~50 req/s per IP/pool; exceeding triggers **HTTP `429 Too Many Requests`**.
+
+### 3. Failures & Explicit Empty States (`#failures`)
+Never default failed Dashboard API reads to `0`:
+- Use explicit UI/API indicators: **`unknown`** (network/timeout/5xx failure), **`none`** / **`empty`** (204 or empty result set), or **`n/a`** (inapplicable/404/400).
+- On **HTTP `429`**, respect `Retry-After` and apply **exponential backoff with jitter** (see `frontend/lib/ic/dashboardApi.ts`).
+
+### 4. Entity & Validation Errors (`#entity-errors`)
+- **HTTP `400`** indicates malformed entity parameters, invalid Principal / Canister ID strings, or out-of-range pagination/filter arguments. Validate Principal syntax before querying (`isValidPrincipalText`), and return `Result.entityErr(entity, field, msg)` on Motoko backends.
+
+### 5. HTTP Route & Gateway Rules (`#http`)
+- Canisters serving HTTP use `http_request` (query) and optional `http_request_update` (`upgrade = ?true`) per the HTTP Gateway Protocol Spec.
+- Return `Http.tooManyRequestsResponse(retryAfterSec)` with `Retry-After` and `Cache-Control: no-store` when rate-limited (`pkg/rate-limit/limit.mo`).
+
 <!-- Upstream: informed by dfinity/portal docs/references/dashboard-apis.mdx -->

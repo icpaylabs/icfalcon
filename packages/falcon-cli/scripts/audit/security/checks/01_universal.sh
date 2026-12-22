@@ -24,7 +24,14 @@ fi
 
 if grep -rqE "${GREP_EXCLUDES[@]}" --include="*.mo" --include="*.rs" \
   "(system[[:space:]]+func[[:space:]]+inspect[[:space:]]*\(|#\[inspect_message\])" "$BACKEND" 2>/dev/null; then
-  pass "Ingress guard (inspect_message) present"
+  if grep -rqE "${GREP_EXCLUDES[@]}" --include="*.mo" --include="*.rs" \
+    "(Blob\.size[[:space:]]*\(|msg_arg_data\(\)\.len)" "$BACKEND" 2>/dev/null; then
+    pass "Ingress guard (inspect_message) enforces caller & payload size cap"
+  elif [[ "$ENV" == "ic" ]]; then
+    fail "Ingress guard missing payload size cap (Blob.size(arg) / msg_arg_data().len())" "Enforce Blob.size(arg) <= 1_048_576 in system func inspect"
+  else
+    warn "Ingress guard found, but missing payload size cap (Blob.size(arg) <= 1_048_576)"
+  fi
 elif [[ "$ENV" == "ic" ]]; then
   fail "Missing ingress guard (system func inspect / #[inspect_message])" "Add system func inspect in backend/src/main.mo"
 else

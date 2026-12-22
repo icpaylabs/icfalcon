@@ -1,6 +1,18 @@
 # IcFalcon
 
-Internet Computer app framework: Motoko backend, Next.js frontend, `falcon` ops CLI.
+Internet Computer app framework: **Motoko 2.3.1** (`mo:core@2.7.2`) backend, **Next.js 16.5** static-export frontend (`@icp-sdk/core` + `@icp-sdk/auth`), **`icp-cli`** (`dfx` fallback), and **`falcon`** ops CLI.
+
+## Framework Powers & Limits (Read This First)
+
+- **Toolchain:** `moc 2.3.1` (EOP default; never pass `--default-persistent-actors`), `mo:core@2.7.2`, `mops 3.8.0` (`--locked`, `verify`, `check-stable`, `check-candid`, `lint`, `fmt`), `icp-cli 1.8+`, Node.js `20+`.
+- **Architecture & ORM:** Strict 4-tier Motoko (`api/v1/ → services/ → repositories/ → storage/`), `<300` lines/file, `falcon m:f <Name> [--orm]` (FalconORM 3NF), `falcon m:c <Name>` (Falcon Universe multi-canister mesh).
+- **Security & IC Caps (`falcon a:s` / `falcon a:s --fix`):**
+  - `system func inspect` rejects anonymous callers and caps ingress payload (`Blob.size(arg) <= 1_048_576`).
+  - Rate limiting (`pkg/rate-limit/limit.mo`: `check()` with `retryAfterSec`) + `Result.entityErr` / `Result.rateLimited` (`pkg/errors/result.mo`).
+  - Bounded queries & HTTP (`pkg/http/http.mo`: `MAX_INGRESS_BYTES = 1_048_576`, `MAX_REPLY_BYTES = 2_097_152`, `clampLimit(limit)` `<= 100`) to stay below IC's **5B instruction**, **2 MiB ingress**, and **3 MiB reply** caps.
+  - Canister memory: `--max-stable-pages 6553600` (`400 GiB` `Region` ceiling) and `wasm_memory_limit: 1gib` in `backend/canister.yaml`.
+  - Frontend IC Dashboard REST client (`frontend/lib/ic/dashboardApi.ts`): `30s` timeout, `429 Retry-After` jitter backoff, explicit `"ok" | "empty" | "error"` (`"unknown" | "n/a"`) states.
+  - Frontend static export (`output: "export"`, `inlineCss: false`), `frontend/public/_headers` (no IC-reserved headers), `frontend/public/_redirects` (`/* /index.html 200`).
 
 ## Quick start
 
@@ -9,12 +21,19 @@ npm i -g icfalcon            # or: ./packages/falcon-cli/install.sh
 falcon s:init
 ```
 
-## Scaffold a module
+## Scaffold & Ship
 
 ```bash
-falcon m:f Order
-falcon b:test --local
-falcon b:deploy --local
+falcon m:f Order --orm       # scaffold 3NF ORM module (backend + frontend)
+falcon m:c Trade             # scaffold micro-canister + Universe mesh
+falcon a:c:m --fix           # Motoko style, mo:core, layering & syntax lint
+falcon a:s --fix             # 4-stage pre-deploy security & quality gate
+falcon b:test --local        # Motoko unit tests + icp build app
+falcon p:check --local       # skills + security gate + backend + frontend build
+falcon b:deploy --local      # local deploy (omit --local for mainnet)
+falcon c:sync                # sync assets/headers without Wasm reinstall
+falcon y:fund                # top up deployer cycles via QR / ledger
+falcon up                    # update framework skills & CLI
 ```
 
 ## Packages (icp-hub)
@@ -197,7 +216,7 @@ Read [`docs/guides/`](docs/guides/README.md) for full project and architecture d
 | [docs/guides/README.md](docs/guides/README.md) | Documentation index & framework overview |
 | [docs/guides/commands.md](docs/guides/commands.md) | Full `falcon` CLI reference & aliases |
 | [docs/guides/architecture.md](docs/guides/architecture.md) | 4-tier Motoko architecture & persistent memory |
-| [docs/guides/motoko.md](docs/guides/motoko.md) | Motoko 1.6.0 language powers, EOP memory model, and FalconORM guide |
+| [docs/guides/motoko.md](docs/guides/motoko.md) | Motoko 2.3.1 language powers, EOP memory model, and FalconORM guide |
 | [docs/guides/universe.md](docs/guides/universe.md) | Falcon Universe multi-canister event mesh ("Kafka for Motoko") |
 | [docs/guides/audit.md](docs/guides/audit.md) | Motoko code validator & linter (`falcon audit code:motoko`) |
 | [docs/guides/packages.md](docs/guides/packages.md) | `icp-hub` packages (`falcon add pkg`), registry list |

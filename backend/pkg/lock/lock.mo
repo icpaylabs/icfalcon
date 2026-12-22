@@ -20,7 +20,7 @@ module {
     locks : LockManager,
     resourceKey : Text,
     owner : Principal,
-    ttlNanos : In
+    ttlNanos : Int
   ) : Bool {
     let now = Time.now();
     switch (Map.get(locks, Text.compare, resourceKey)) {

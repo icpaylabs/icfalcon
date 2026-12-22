@@ -2,6 +2,17 @@
 
 All notable changes to IcFalcon are documented here.
 
+## [0.3.13] - 2026-12-22
+
+### Added
+- **IC Limits, HTTP & Entity-Error Standards**: Extended `backend/pkg/errors/result.mo` (`entityErr`, `rateLimited`, `413`/`422`/`503`/`504`), `backend/pkg/rate-limit/limit.mo` (`check()` with `retryAfterSec`), `backend/pkg/http/http.mo` (`MAX_INGRESS_BYTES`, `MAX_REPLY_BYTES`, `clampLimit`, `HttpRequest`/`HttpResponse`, `tooManyRequestsResponse`), and added `frontend/lib/ic/dashboardApi.ts` (`30s` timeout, `429 Retry-After` jitter backoff, `"ok" | "empty" | "error"` states).
+- **AI-Agent `moc 2.3.1` & `mops 3.8.0` Upgrade**: Upgraded toolchain to `moc 2.3.1` with `--ai-errors` in `backend/mops.toml` (`[canisters.app]`, `[moc] args = ["--ai-errors"]`) and `validate-code.sh`; enforced `mops install --locked` + `mops verify` in CI.
+- **Upgraded 4-Stage Security Gate (`falcon a:s`)**: Enforced `Blob.size(arg)` / `msg_arg_data().len()` ingress payload cap, `backend/icp.yaml` fallback, `--default-persistent-actors` removal check, Rust `--workspace` test support, and bounded `list*` query verification.
+- **AI Documentation Sync**: Updated `AGENTS.md` (Framework Powers & Limits), `README.md`, `commandStandard`, `versionStandard`, `errorHandlingStandard`, `httpOutcallsStandard`, and `ic-dashboard-api.md`.
+
+### Fixed
+- **Latent `backend/pkg/` Typos**: Fixed `Tex` -> `Text` in `backend/pkg/audit-log/audit-log.mo`, `In` -> `Int` in `backend/pkg/lock/lock.mo`, and removed unused `Array` imports in `backend/pkg/orm/index.mo` and `table.mo`.
+
 ## [0.3.12] - 2026-12-21
 
 ### Changed

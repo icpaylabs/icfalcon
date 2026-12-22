@@ -69,20 +69,20 @@ core = "2.7.2"
 
     if grep -q '\[toolchain\]' "$MOPS_TOML"; then
       if grep -q 'moc *= *' "$MOPS_TOML"; then
-        sed -i.bak -E 's/moc *= *"[^"]*"/moc = "2.2.7"/' "$MOPS_TOML" && rm -f "$MOPS_TOML.bak"
+        sed -i.bak -E 's/moc *= *"[^"]*"/moc = "2.3.1"/' "$MOPS_TOML" && rm -f "$MOPS_TOML.bak"
       else
         sed -i.bak '/\[toolchain\]/a\
-moc = "2.2.7"
+moc = "2.3.1"
 ' "$MOPS_TOML" && rm -f "$MOPS_TOML.bak"
       fi
     else
-      printf '\n[toolchain]\nmoc = "2.2.7"\n' >> "$MOPS_TOML"
+      printf '\n[toolchain]\nmoc = "2.3.1"\n' >> "$MOPS_TOML"
     fi
   fi
 
   cd "$FALCON_BACKEND_DIR"
   prog_run "Syncing backend packages (mo:core@2.7.2)" mops install
-  prog_run "Pinning Motoko toolchain (moc 2.2.7)" mops toolchain use moc 2.2.7
+  prog_run "Pinning Motoko toolchain (moc 2.3.1)" mops toolchain use moc 2.3.1
 fi
 
 # 4. Run skills validation
@@ -104,7 +104,7 @@ echo "Updated to Latest:"
 echo "  ✓ packages/falcon-cli/             (Framework CLI, scripts, and linters)"
 echo "  ✓ .agent/skills/   (Latest Motoko 2.2 & mo:core 2.7 agent skills)"
 echo "  ✓ backend/pkg/     (Standard Hub packages with 0 warnings)"
-echo "  ✓ Toolchain        (moc 2.2.7, mo:core 2.7.2)"
+echo "  ✓ Toolchain        (moc 2.3.1, mo:core 2.7.2)"
 echo ""
 echo "Tip: To update global npm packages, run:"
 echo "  npm install -g icfalcon@latest create-icfalcon@latest"

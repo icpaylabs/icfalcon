@@ -40,8 +40,8 @@ Never put `ic.http_request` in `api/`, `repositories/`, or `storage/`.
 1. **Server-side bounds required.** Every request must limit the response by
    identifier, pagination, time range, or result count — never fetch an
    unbounded collection and filter in the canister.
-2. **Max 1 MB response, max 10_000 entries** — paginate beyond that.
-3. **Put bounds in the actual URL/body** sent by Motoko, not only in tests.
+2. **Max 1 MB ingress / 2 MB reply, max 100 items per page** — use `HttpTypes.clampLimit(limit)` (`HttpTypes.MAX_PAGE_LIMIT = 100`), `HttpTypes.MAX_INGRESS_BYTES` (`1_048_576`), and `HttpTypes.MAX_REPLY_BYTES` (`2_097_152`) to stay below IC's 2 MiB ingress, 3 MiB reply, and 5B instruction caps.
+3. **Put bounds in the actual URL/body** sent by Motoko, not only in tests. Handle HTTP `429` with `Retry-After` backoff and `HttpTypes.tooManyRequestsResponse(retryAfterSec)` for gateway rate limits.
 4. **Non-replicated only.** Always `is_replicated = ?false`. Replicated
    outcalls leak bearer tokens across nodes and multiply billing 13×.
 5. **Verify with curl before deploy.** Same method, path, params, headers, body

@@ -22,14 +22,16 @@ public type ApiResult<T> = { #ok : T; #err : ApiError };
 
 Result.ok(value)
 Result.err(Result.badRequest, "Message")
+Result.entityErr("Order", "limit", "Must be <= 100")
 Result.err(Result.unauthorized, "Unauthorized")
 Result.err(Result.notFound, "Wallet not registered")
 Result.err(Result.conflict, "Transfer in flight")
-Result.err(Result.tooManyRequests, "Rate limit exceeded")
+Result.rateLimited(retryAfterSec)
 ```
 
 Codes: `400` badRequest · `401` unauthorized · `403` forbidden · `404` notFound
-· `409` conflict · `429` tooManyRequests
+· `409` conflict · `413` payloadTooLarge · `422` unprocessableEntity
+· `429` tooManyRequests · `503` serviceUnavailable · `504` gatewayTimeout
 
 `backend/src/types.mo` re-exports these as `Types.ApiResult<T>`.
 

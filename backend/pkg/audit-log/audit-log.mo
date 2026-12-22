@@ -33,7 +33,7 @@ module {
       targetResource : Text,
       targetId : ?Text,
       status : Status,
-      details : Tex
+      details : Text
     ) : Entry {
       let entry : Entry = {
         id = nextId;

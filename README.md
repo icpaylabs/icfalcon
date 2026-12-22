@@ -26,10 +26,11 @@ IcFalcon is an open-source framework for Internet Computer applications: a produ
 
 | Layer | Technology |
 |---|---|
-| Backend | Motoko · `mo:core` · `api` → `service` → `repository` → `storage` |
-| Frontend | Next.js · shadcn/ui · Internet Identity · static export |
-| Packages | [icp-hub](https://github.com/prasangapokharel/icp-hub) — 90+ Motoko packages via `falcon add pkg` |
-| AI skills | `.agent/skills/` — task router at [`.agent/SKILLS.md`](.agent/SKILLS.md) |
+| Backend | Motoko `2.3.1` · `mo:core@2.7.2` · `api` → `service` → `repository` → `storage` |
+| Frontend | Next.js `16.5` · shadcn/ui · `@icp-sdk/auth` + `@icp-sdk/core` · static export |
+| Toolchain | `icp-cli` (`1.8+`, `dfx` fallback) · `mops 3.8+` (`--locked`, `verify`, `check-stable`) |
+| Packages | [icp-hub](https://github.com/prasangapokharel/icp-hub) — 85+ Motoko packages via `falcon add pkg` |
+| AI skills | `.agent/skills/` — 66 validated `*Standard` skills at [`.agent/SKILLS.md`](.agent/SKILLS.md) |
 
 ---
 
@@ -41,15 +42,16 @@ IcFalcon is an open-source framework for Internet Computer applications: a produ
 | **Finance packages** | `wallet`, `transfer`, `transaction`, `subaccount`, `ledger`, `icrc1`, `icrc2`, `ckbtc` |
 | **AI-safe transfers** | `proposeTransfer` → human confirm → `executeTransfer` (idempotency + rate limits) |
 | **Unit tests** | `backend/testing/` — run via `falcon b:test --local` |
-| **Module scaffold** | `falcon m:f <Name>` — full backend + frontend module |
-| **Agent skills** | 49 `*Standard` skills for layering, finance, deploy, extensions |
+| **Pre-deploy security gate** | `falcon a:s` / `falcon a:s --fix` — 4-stage gate (secrets, `inspect_message` + payload cap, rate limits, `400 GiB` stable / `1 GiB` Wasm, Rust, `_headers`/`_redirects`) |
+| **Module & canister scaffold** | `falcon m:f <Name> [--orm]` & `falcon m:c <Name>` (Falcon Universe mesh) |
+| **Agent skills** | 66 `*Standard` skills for layering, finance, deploy, stable storage, extensions |
 
 ---
 
 ## Prerequisites
 
-- [dfx](https://internetcomputer.org/docs/current/developer-docs/getting-started/install) — local replica and deployment
-- [mops](https://mops.one) — Motoko package manager
+- [icp-cli](https://internetcomputer.org/docs/building-apps/getting-started/install) (`npm install -g @icp-sdk/icp-cli`, or `dfx` as fallback)
+- [mops](https://mops.one) (`3.8+`) — Motoko package manager & toolchain (`moc 2.3.1`)
 - **Node.js 20+**
 - **bash** — required by the `falcon` CLI
 
@@ -113,30 +115,36 @@ Use `--local` for the local replica. Omit for mainnet (deploy commands ask for c
 | `falcon b:hash --local` | Module hash / canister info |
 | `falcon b:logs --local` | Canister logs |
 
-### Production check
+### Production & Security Gate
 
 | Command | Description |
 |---|---|
-| `falcon p:check --local` | Validate skills + build backend + frontend |
-| `falcon p:ship --local` | Deploy backend + build frontend |
+| `falcon a:c:m [--fix]` | Lint Motoko style, `mo:core`, layering & `<300`-line rule |
+| `falcon a:s [--fix]` | 4-stage pre-deploy security & quality gate |
+| `falcon p:check --local` | Validate skills + security gate + backend + frontend build |
+| `falcon p:ship` | Security gate + mainnet deploy + frontend static export |
 | `falcon sk:validate` | Validate `.agent/skills` structure and links |
+| `falcon up` | Sync latest framework skills, scripts, and CLI |
 
 ### Scaffold & packages
 
 | Command | Description |
 |---|---|
-| `falcon m:f <Name>` | Scaffold full module (backend + frontend) |
+| `falcon m:f <Name> [--orm]` | Scaffold full module (Map or 3NF FalconORM) |
+| `falcon m:c <Name>` | Scaffold micro-canister wired to Falcon Universe |
 | `falcon p:list` | List hub packages |
 | `falcon add pkg <name>` | Install package to `backend/pkg/` |
 | `falcon p:ls` | List installed packages |
 | `falcon p:push <name>` | Copy local pkg to `hub/` for publishing |
 
-### Canister & frontend
+### Canister, cycles & frontend
 
 | Command | Description |
 |---|---|
 | `falcon c:ping --local` | Health ping |
 | `falcon c:call <method> [args] --local` | Call canister method |
+| `falcon c:sync` | Sync assets/headers without Wasm reinstall |
+| `falcon y:fund` | Top up deployer cycles via terminal QR / ledger |
 | `falcon f:dev` | Next.js dev server |
 | `falcon f:build` | Static export build |
 
@@ -172,7 +180,7 @@ Skills: [`.agent/SKILLS.md`](.agent/SKILLS.md) → Money core · AI-safe transfe
 falcon b:test --local
 ```
 
-Runs `backend/testing/` (pkg + service tests with `MockLedger`) then `dfx build app`. Tests live in one folder:
+Runs `backend/testing/` (pkg + service tests with `MockLedger`) then `icp build app`. Tests live in one folder:
 
 ```
 backend/testing/
@@ -195,12 +203,14 @@ IcFalcon/
 │   ├── pkg/            hub packages (wallet, transfer, …)
 │   ├── testing/        Motoko unit tests
 │   └── scripts/        run-tests.sh
-├── frontend/           Next.js + II + /wallet
-├── ops/                falcon CLI, scaffolds, command docs
-├── .agent/skills/     AI task skills (*Standard)
-├── falcon.yaml         CLI config
-├── AGENTS.md           contributor + agent map
-└── hub/                separate repo (gitignored) — icp-hub clone
+├── frontend/                   Next.js + II + /wallet
+├── packages/falcon-cli/        falcon CLI, scripts, templates
+├── packages/create-icfalcon/   npx create-icfalcon scaffolder
+├── docs/                       Framework & architecture guides
+├── .agent/skills/              66 AI task skills (*Standard)
+├── falcon.yaml                 CLI config
+├── AGENTS.md                   Contributor + AI agent map
+└── hub/                        Separate repo (gitignored) — icp-hub clone
 ```
 
 ---

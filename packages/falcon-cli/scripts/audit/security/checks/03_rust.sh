@@ -24,7 +24,14 @@ else
   warn "No Call::bounded_wait detected in Rust canisters"
 fi
 
-if cargo test --manifest-path "$(echo "$CARGO_FILES" | head -n 1)" >/dev/null 2>&1; then
+FIRST_CARGO="$(echo "$CARGO_FILES" | head -n 1)"
+if grep -q "\[workspace\]" "$FIRST_CARGO" 2>/dev/null; then
+  if cargo test --workspace --manifest-path "$FIRST_CARGO" >/dev/null 2>&1; then
+    pass "Rust workspace cargo test passed"
+  else
+    fail "Rust workspace cargo test failed" "Run: cargo test --workspace"
+  fi
+elif cargo test --manifest-path "$FIRST_CARGO" >/dev/null 2>&1; then
   pass "Rust cargo test passed"
 else
   fail "Rust cargo test failed" "Run: cargo test"
